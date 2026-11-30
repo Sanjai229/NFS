@@ -1,6 +1,6 @@
 # HEATLIST 50
 
-A street racing site: 15 wanted drivers across inner Adelaide. It opens with a police-radio intro, then a turf map of 70 real suburbs. Each racer owns 4-5 suburbs. Click a name or turf to open the profile with race stats, ratings, turf, a head-to-head race and a 360 car viewer. Members and Cars tabs list everyone by rank.
+A street racing site: 15 wanted drivers across inner Adelaide. It opens with a police-radio intro, then a turf map of 70 real suburbs. Each racer owns 4-5 suburbs. The map is a live 3D night city. Click a turf or name to open a game-style profile screen: 1 Profile, 2 Race stats, 3 View car (keys or buttons). Members and Cars tabs list everyone by rank.
 
 ## Files
 
@@ -9,10 +9,15 @@ A street racing site: 15 wanted drivers across inner Adelaide. It opens with a p
 - `map.js` - Adelaide suburb shapes (don't edit)
 - `cars.js` - your car feed, one slot per racer
 - `cars/` - put your car photos and 3D models here
+- `people/` - put racer portraits here
 
 ## Changing a racer's suburb
 
 In `racers.js`, each racer has a `turf:` list, for example `turf:["Norwood","Kent Town","Kensington"]`. Move suburb names between racers and the map recolours itself. `d:` is the home suburb shown on the profile. Only the 70 inner suburbs on the map can be used, and each suburb should belong to one racer.
+
+## Adding a portrait
+
+Put the image in the `people/` folder (for example `people/07.jpg`) and set `pic:"people/07.jpg"` for that racer in `racers.js`. A tall image (portrait shape) works best. The site adds the green colour grade by itself.
 
 ## Adding a car
 
