@@ -1,19 +1,19 @@
 # BLACKLIST 15
 
-A street racing site: 15 wanted drivers across inner Adelaide. It opens with a police-radio intro, then a live street map (MapLibre + OpenFreeMap, free, no key) with every suburb pinned and shaded in its racer's colour. Search a suburb or racer, tap a pin for the suburb card, then open the game-style profile: 1 Profile, 2 Race stats, 3 View car. Members and Cars tabs list everyone by rank.
+A street racing site: 15 wanted drivers across Adelaide, from Gawler to Seaford. It opens with a police-radio intro, then a live street map (MapLibre + OpenFreeMap, free, no key) with every suburb pinned and shaded in its racer's colour. Search a suburb or racer, tap a pin for the suburb card, then open the game-style profile: 1 Profile, 2 Race stats, 3 View car. Members and Cars tabs list everyone by rank.
 
 ## Files
 
 - `index.html` - the site
 - `racers.js` - the 15 racers (names, turf suburbs, bios, thoughts, blind spots)
-- `map.js` and `suburbs.js` - Adelaide suburb shapes (don't edit)
+- `suburbs.js` - Adelaide suburb shapes, Gawler to Seaford (don't edit)
 - `cars.js` - your car feed, one slot per racer
 - `cars/` - put your car photos and 3D models here
 - `people/` - put racer portraits here
 
 ## Changing a racer's suburb
 
-In `racers.js`, each racer has a `turf:` list, for example `turf:["Norwood","Kent Town","Kensington"]`. Move suburb names between racers and the map recolours itself. `d:` is the home suburb shown on the profile. Only the 70 inner suburbs on the map can be used, and each suburb should belong to one racer.
+In `racers.js`, each racer has a `turf:` list, for example `turf:["Norwood","Kent Town","Kensington"]`. Move suburb names between racers and the map recolours itself. `d:` is the home suburb shown on the profile. Only the 382 suburbs on the map (Gawler to Seaford) can be used, and each suburb should belong to one racer.
 
 ## Adding a portrait
 

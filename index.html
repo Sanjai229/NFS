@@ -56,7 +56,6 @@ a{color:var(--blue)}
 .nobase.zin .pinm .nm{display:block}
 .pinm.drop svg{animation:drop .55s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes drop{from{transform:translateY(-60px) scale(.6);opacity:0}}
-body.intro .pinm:not(.drop){opacity:0}
 .float{position:absolute;z-index:3;background:var(--paper);border-radius:14px;box-shadow:0 6px 24px rgba(20,22,27,.16)}
 .search{left:16px;top:16px;width:340px;z-index:6}
 .search input{width:100%;border:0;background:none;padding:12px 14px 12px 42px;font-size:16px;min-height:48px;border-radius:14px}
@@ -187,9 +186,9 @@ body.intro .pinm:not(.drop){opacity:0}
 .bar .tr{height:12px;background:#1d241a;transform:skewX(-20deg);overflow:hidden}
 .bar .tr i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 55%,#000),var(--rc));box-shadow:0 0 12px var(--rc)}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
-.turf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.turf{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center}
 .turf svg{width:100%;height:auto}
-.turf svg path{fill:#1f271c;stroke:#0a0e09;stroke-width:.05}
+.turf svg path{fill:#1f271c;stroke:#0a0e09;stroke-width:.35}
 .turf svg path.mine{fill:var(--rc);filter:drop-shadow(0 0 .15px var(--rc))}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{border:1px solid color-mix(in srgb,var(--rc) 60%,transparent);background:color-mix(in srgb,var(--rc) 14%,transparent);padding:2px 10px;font-size:14px;font-weight:700}
@@ -304,7 +303,7 @@ body.intro .top,body.intro .float{opacity:0;pointer-events:none}
    <div id="map" aria-label="Street map of inner Adelaide with racer turfs"></div>
    <div class="float search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="q" type="search" placeholder="Search a suburb or racer" aria-label="Search a suburb or racer" autocomplete="off"><div class="results" id="results"></div></div>
-   <div class="float ctrls"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="tilt" class="txt" aria-label="Switch between 2D and 3D">2D</button><button id="recenter" aria-label="Back to the whole city">&#8634;</button></div>
+   <div class="float ctrls"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="recenter" aria-label="Back to the whole city">&#8634;</button></div>
    <div class="pop" id="pop" role="dialog" aria-label="Suburb details"></div>
   </div>
   <aside class="float list" id="list"></aside>
@@ -361,7 +360,6 @@ body.intro .top,body.intro .float{opacity:0;pointer-events:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="map.js"></script>
 <script src="suburbs.js"></script>
 <script src="racers.js"></script>
 <script src="cars.js"></script>
@@ -431,57 +429,62 @@ results.addEventListener('click',e=>{const b=e.target.closest('.res');if(!b)retu
  if(b.dataset.s)MP.focusSub(b.dataset.s);else if(b.dataset.r)MP.focusRacer(+b.dataset.r)});
 
 /* ---------- MAP ---------- */
-const MP={hot(){},focusSub(){},focusRacer(){},drop(){},reset(){},ready:false,markers:[]};
+const BB=bboxOf(SUBS.features);
+const MP={hot(){},focusSub(){},focusRacer(){},reveal(){},reset(){},closePop(){},ready:false};
 (function initMap(){
  const wrap=$('#mapwrap'),ML=window.maplibregl;
  if(!ML){wrap.insertAdjacentHTML('beforeend','<p class="nomap">The map could not load. Check your internet connection and refresh.</p>');return}
- const HOME={center:[138.6045,-34.9265],zoom:small()?11.9:12.6,pitch:48,bearing:-14};
+ const padding=()=>innerWidth>900?{top:40,bottom:40,left:390,right:90}:{top:70,bottom:30,left:20,right:20};
  const FALLBACK={version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#efe9dc'}}]};
  let map;
- try{map=new ML.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',...HOME,maxPitch:70,attributionControl:{compact:true},dragRotate:true})}
+ try{map=new ML.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',bounds:BB,fitBoundsOptions:{padding:padding()},
+  pitch:0,bearing:0,maxPitch:0,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:{compact:true},minZoom:7})}
  catch(e){wrap.insertAdjacentHTML('beforeend','<p class="nomap">Your browser cannot show this map. Use the list to open each racer.</p>');return}
+ map.touchZoomRotate.disableRotation();map.keyboard.disableRotation&&map.keyboard.disableRotation();
  MP.map=map;
- const pad=()=>map.setPadding(innerWidth>900?{left:370,top:0,right:70,bottom:0}:{left:0,top:60,right:0,bottom:0});pad();addEventListener('resize',pad);
- let base=true,styleTimer=setTimeout(()=>{if(!map.isStyleLoaded()){useFallback()}},9000);
+ let base=true,revealAt=null;
+ const styleTimer=setTimeout(()=>{if(!map.isStyleLoaded())useFallback()},9000);
  function useFallback(){if(!base)return;base=false;wrap.classList.add('nobase');map.setStyle(FALLBACK);wrap.insertAdjacentHTML('beforeend','<p class="float basenote">Street map offline here. It shows on the live site.</p>')}
  map.on('error',e=>{if(!map.isStyleLoaded()&&e&&e.error&&/style|Failed to fetch|NetworkError/i.test(String(e.error.message||'')))useFallback()});
  const pts={type:'FeatureCollection',features:SUBS.features.map(f=>({type:'Feature',properties:{name:f.properties.name,r:f.properties.r},geometry:{type:'Point',coordinates:[f.properties.lon,f.properties.lat]}}))};
+ // pin images, one per racer colour
+ const pinImg=c=>{const s=2,W=30*s,H=40*s,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.scale(s,s);
+  x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=3;x.shadowOffsetY=1.5;
+  const p=new Path2D('M15 38C15 38 3 23.5 3 14.5a12 12 0 0 1 24 0c0 9-12 23.5-12 23.5z');x.fillStyle=c;x.fill(p);x.shadowColor='transparent';x.lineWidth=2;x.strokeStyle='#fff';x.stroke(p);
+  x.beginPath();x.arc(15,14.5,4.8,0,7);x.fillStyle='#fff';x.fill();return x.getImageData(0,0,W,H)};
  function addLayers(){
   if(map.getSource('turf'))return;
   clearTimeout(styleTimer);
+  if(!map.hasImage('pin-0'))map.addImage('pin-0',pinImg('#9aa0a6'),{pixelRatio:2});
+  RS.forEach(r=>{if(!map.hasImage('pin-'+r.rank))map.addImage('pin-'+r.rank,pinImg(r.rc),{pixelRatio:2})});
   const before=(map.getStyle().layers.find(l=>l.type==='symbol')||{}).id;
   map.addSource('turf',{type:'geojson',data:SUBS});
-  map.addLayer({id:'turf-fill',type:'fill',source:'turf',paint:{'fill-color':['get','color'],'fill-opacity':base?.2:.55}},before);
-  map.addLayer({id:'turf-hot',type:'fill',source:'turf',filter:['==',['get','r'],-1],paint:{'fill-color':['get','color'],'fill-opacity':base?.42:.85}},before);
-  map.addLayer({id:'turf-case',type:'line',source:'turf',paint:{'line-color':'#fff','line-width':4,'line-opacity':.85}},before);
-  map.addLayer({id:'turf-line',type:'line',source:'turf',paint:{'line-color':['get','color'],'line-width':['interpolate',['linear'],['zoom'],11,1.5,15,3.2]}},before);
-  if(base){
-   ['label_other','label_village','label_town'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility','none')});
-   map.addSource('subpts',{type:'geojson',data:pts});
-   map.addLayer({id:'sub-names',type:'symbol',source:'subpts',minzoom:11.4,layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],11.5,11,15,15],'text-offset':[0,.6],'text-anchor':'top','text-padding':4},
-    paint:{'text-color':'#1d2330','text-halo-color':'#ffffff','text-halo-width':1.8}});
-  }
+  map.addSource('subpts',{type:'geojson',data:pts});
+  const vis=revealAt?['>=',['get','r'],revealAt]:null;
+  map.addLayer({id:'turf-fill',type:'fill',source:'turf',...(vis?{filter:vis}:{}),paint:{'fill-color':['get','color'],'fill-opacity':['interpolate',['linear'],['zoom'],9,base?.38:.6,13,base?.2:.5]}},before);
+  map.addLayer({id:'turf-hot',type:'fill',source:'turf',filter:['==',['get','r'],-1],paint:{'fill-color':['get','color'],'fill-opacity':base?.55:.85}},before);
+  map.addLayer({id:'turf-case',type:'line',source:'turf',...(vis?{filter:vis}:{}),paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],9,.6,14,3.5],'line-opacity':.85}},before);
+  map.addLayer({id:'turf-line',type:'line',source:'turf',...(vis?{filter:vis}:{}),paint:{'line-color':['get','color'],'line-width':['interpolate',['linear'],['zoom'],9,.4,15,2.6]}},before);
+  if(base)['label_other','label_village','label_town'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility','none')});
+  map.addLayer({id:'pins',type:'symbol',source:'subpts',minzoom:10.4,...(vis?{filter:vis}:{}),
+   layout:{'icon-image':['concat','pin-',['to-string',['get','r']]],'icon-anchor':'bottom','icon-size':['interpolate',['linear'],['zoom'],10.4,.55,12.5,.85,15,1.05],'icon-allow-overlap':true,'icon-ignore-placement':true,
+    ...(base?{'text-field':['step',['zoom'],'',11.2,['get','name']],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],11.2,10.5,15,14.5],'text-offset':[0,.25],'text-anchor':'top','text-optional':true,'text-padding':3}:{})},
+   paint:base?{'text-color':'#1d2330','text-halo-color':'#fff','text-halo-width':1.8}:{}});
+  MP.ready=true;
  }
- map.on('style.load',addLayers);
- map.on('load',()=>{addLayers();MP.ready=true});
- // pins
- SUBS.features.forEach(f=>{const p=f.properties,el=document.createElement('div');el.className='pinm';el.dataset.s=p.name;el.dataset.r=p.r;
-  el.innerHTML=PIN(p.color)+`<span class="nm">${esc(p.name)}</span>`;el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',p.name+(p.r?', turf of '+byRank(p.r).a:''));
-  el.addEventListener('click',ev=>{ev.stopPropagation();openPop(p.name)});
-  el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openPop(p.name)}});
-  el.addEventListener('mouseenter',()=>MP.hot(p.r));el.addEventListener('mouseleave',()=>MP.hot(0));
-  const mk=new ML.Marker({element:el,anchor:'bottom'}).setLngLat([p.lon,p.lat]).addTo(map);MP.markers.push({el,mk,r:p.r})});
- const zcls=()=>wrap.classList.toggle('zin',map.getZoom()>=13);map.on('zoom',zcls);zcls();
- // hover + click on turf
+ map.on('style.load',addLayers);map.on('load',addLayers);
+ // hover + click
  let hotN=0;
  MP.hot=n=>{if(n===hotN)return;hotN=n;if(map.getLayer('turf-hot'))map.setFilter('turf-hot',['==',['get','r'],n||-1]);
-  MP.markers.forEach(m=>m.el.classList.toggle('hot',!!n&&m.r===n));document.querySelectorAll('.lrow').forEach(x=>x.classList.toggle('hot',+x.dataset.r===n))};
- map.on('mousemove','turf-fill',e=>{map.getCanvas().style.cursor='pointer';const f=e.features&&e.features[0];MP.hot(f?f.properties.r:0)});
- map.on('mouseleave','turf-fill',()=>{map.getCanvas().style.cursor='';MP.hot(0)});
- map.on('click','turf-fill',e=>{const f=e.features&&e.features[0];if(f)openPop(f.properties.name)});
+  document.querySelectorAll('.lrow').forEach(x=>x.classList.toggle('hot',+x.dataset.r===n))};
+ ['turf-fill','pins'].forEach(L=>{
+  map.on('mousemove',L,e=>{map.getCanvas().style.cursor='pointer';const f=e.features&&e.features[0];MP.hot(f?f.properties.r:0)});
+  map.on('mouseleave',L,()=>{map.getCanvas().style.cursor='';MP.hot(0)})});
+ map.on('click',e=>{const layers=['pins','turf-fill'].filter(l=>map.getLayer(l));const f=layers.length&&map.queryRenderedFeatures(e.point,{layers});
+  if(f&&f.length)openPop(f[0].properties.name);else MP.closePop()});
  // popup card
  const pop=$('#pop');let popAt=null;
- function placePop(){if(!popAt)return;const p=map.project(popAt);pop.style.transform=`translate(${(p.x-pop.offsetWidth/2).toFixed(1)}px,${(p.y-pop.offsetHeight-44).toFixed(1)}px)`}
+ function placePop(){if(!popAt)return;const p=map.project(popAt);pop.style.transform=`translate(${(p.x-pop.offsetWidth/2).toFixed(1)}px,${(p.y-pop.offsetHeight-40).toFixed(1)}px)`}
  function openPop(name){const f=subByName[name.toUpperCase()];if(!f)return;const p=f.properties,r=byRank(p.r);popAt=[p.lon,p.lat];
   pop.style.setProperty('--rc',p.color);
   pop.innerHTML=`<div class="hd"><small>Suburb</small><h3>${esc(p.name)}</h3><button class="x" id="popx" aria-label="Close">&times;</button></div><div class="bd">`+
@@ -490,22 +493,19 @@ const MP={hot(){},focusSub(){},focusRacer(){},drop(){},reset(){},ready:false,mar
    <div class="pbtn"><button class="btn red" data-go="racer-${r.rank}">View profile</button><button class="btn ghost" data-go="car-${r.rank}">Car</button></div>`
    :`<p style="margin:0">No racer runs ${esc(p.name)} yet.</p>`)+`</div>`;
   pop.classList.remove('on');void pop.offsetWidth;pop.classList.add('on');placePop();
-  const pt=map.project(popAt);if(pt.y<pop.offsetHeight+70||pt.x<160||pt.x>map.getCanvas().clientWidth-160)map.easeTo({center:popAt,offset:[0,small()?120:160],duration:500})}
+  const pt=map.project(popAt),W=map.getCanvas().clientWidth;
+  if(pt.y<pop.offsetHeight+70||pt.x<(innerWidth>900?520:160)||pt.x>W-160)map.easeTo({center:popAt,offset:[innerWidth>900?180:0,small()?120:150],duration:reduce?0:500})}
  MP.closePop=()=>{popAt=null;pop.classList.remove('on')};
  map.on('move',placePop);
  pop.addEventListener('click',e=>{if(e.target.closest('#popx'))return MP.closePop();const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
- map.on('click',e=>{const f=map.getLayer('turf-fill')&&map.queryRenderedFeatures(e.point,{layers:['turf-fill']});if(!f||!f.length)MP.closePop()});
- MP.focusSub=name=>{const f=subByName[name.toUpperCase()];if(!f)return;map.flyTo({center:[f.properties.lon,f.properties.lat],zoom:14.2,pitch:55,duration:reduce?0:1400});setTimeout(()=>openPop(f.properties.name),reduce?0:1450)};
- MP.focusRacer=n=>{const r=byRank(n);if(!r||!r.feats.length)return;MP.closePop();map.fitBounds(bboxOf(r.feats),{padding:small()?40:{top:90,bottom:60,left:innerWidth>900?380:60,right:90},pitch:45,duration:reduce?0:1400});MP.hot(n)};
- MP.reset=()=>{MP.closePop();map.flyTo({...HOME,duration:reduce?0:1200})};
- MP.home=HOME;
- // controls
+ MP.focusSub=name=>{const f=subByName[name.toUpperCase()];if(!f)return;MP.closePop();map.flyTo({center:[f.properties.lon,f.properties.lat],zoom:13.6,duration:reduce?0:1400});
+  map.once('moveend',()=>openPop(f.properties.name))};
+ MP.focusRacer=n=>{const r=byRank(n);if(!r||!r.feats.length)return;MP.closePop();map.fitBounds(bboxOf(r.feats),{padding:padding(),duration:reduce?0:1400});MP.hot(n)};
+ MP.reset=()=>{MP.closePop();map.fitBounds(BB,{padding:padding(),duration:reduce?0:1200})};
+ MP.reveal=k=>{revealAt=k;if(!map.getLayer('turf-fill'))return;const f=k?['>=',['get','r'],k]:null;['turf-fill','turf-case','turf-line','pins'].forEach(l=>map.setFilter(l,f))};
+ MP.intro=on=>{if(on){MP.reveal(99);map.jumpTo({center:map.getCenter(),zoom:Math.max(7,map.getZoom()-2.2)})}};
+ MP.fly=()=>map.fitBounds(BB,{padding:padding(),duration:3400,curve:1.3});
  $('#zin').onclick=()=>map.zoomIn();$('#zout').onclick=()=>map.zoomOut();$('#recenter').onclick=MP.reset;
- const tilt=$('#tilt');const syncTilt=()=>{tilt.textContent=map.getPitch()>10?'2D':'3D'};map.on('pitchend',syncTilt);syncTilt();
- tilt.onclick=()=>map.easeTo({pitch:map.getPitch()>10?0:55,bearing:map.getPitch()>10?0:-14,duration:700});
- MP.drop=(n,on)=>MP.markers.forEach(m=>{if(m.r===n||(n===0&&!m.r))m.el.classList.toggle('drop',on)});
- MP.intro=on=>{if(on){map.jumpTo({center:HOME.center,zoom:9.6,pitch:0,bearing:30});MP.markers.forEach(m=>m.el.classList.remove('drop'))}};
- MP.fly=()=>map.flyTo({...HOME,duration:3400,curve:1.3});
  new ResizeObserver(()=>map.resize()).observe(wrap);
 })();
 
@@ -535,8 +535,13 @@ let cur=1,scr='bio',mode='3d',lastView='map';
  blob(70,40,120,70);blob(330,10,70,30);blob(1180,60,90,40);
  let k='',x=0;while(x<1400){const w=40+g()*90,h=60+g()*200;k+=`<rect x="${x.toFixed(0)}" y="${(900-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`;x+=w+3}
  $('#fx').innerHTML=`<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#000" opacity=".82">${s}</g><g fill="#050704" opacity=".7">${k}</g><g stroke="rgba(220,240,170,.12)" stroke-width="3"><path d="M820 0L700 520M860 0L760 520M700 520H900M720 440H880M740 360H860"/></g></svg>`})();
-function miniMap(r){const own=new Set(r.turf.map(n=>n.toUpperCase())),B=MAP.bounds;
- return `<svg viewBox="${B[0]-.2} ${B[1]-.2} ${B[2]-B[0]+.4} ${B[3]-B[1]+.4}" aria-label="${esc(r.a)}'s turf">${MAP.subs.map(s=>`<path d="${esc(s[1])}"${own.has(s[0].toUpperCase())?' class="mine"':''}/>`).join('')}</svg>`}
+let MINI=null;
+function miniMap(r){
+ if(!MINI){const k=Math.cos(34.9*Math.PI/180),[[x0,y0],[x1,y1]]=BB,P=c=>((c[0]-x0)*k*1000).toFixed(1)+' '+((y1-c[1])*1000).toFixed(1);
+  const ring=rg=>'M'+rg.map(P).join('L')+'Z';
+  MINI={w:((x1-x0)*k*1000).toFixed(0),h:((y1-y0)*1000).toFixed(0),paths:SUBS.features.map(f=>({n:f.properties.name.toUpperCase(),d:(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).map(poly=>poly.map(ring).join('')).join('')}))}}
+ const own=new Set(r.turf.map(n=>n.toUpperCase()));
+ return `<svg viewBox="0 0 ${MINI.w} ${MINI.h}" aria-label="${esc(r.a)}'s turf">${MINI.paths.map(p=>`<path d="${p.d}"${own.has(p.n)?' class="mine"':''}/>`).join('')}</svg>`}
 function renderBio(){
  const r=byRank(cur),c=r.car;
  $('#s-bio').innerHTML=`<div class="bio-wrap"><div class="who">
@@ -731,8 +736,8 @@ function playIntro(){
  later(()=>{intro.classList.add('see');MP.fly&&MP.fly()},t+150);
  const t2=t+3500;
  later(()=>intro.classList.add('counting'),t2);
- for(let k=NR;k>=1;k--)later(()=>{MP.drop(k,true);MP.hot(k);$('#cnt').textContent=k},t2+(NR-k)*130);
- later(()=>{MP.drop(0,true);MP.hot(0)},t2+NR*130);
+ for(let k=NR;k>=1;k--)later(()=>{MP.reveal(k);MP.hot(k);$('#cnt').textContent=k},t2+(NR-k)*130);
+ later(()=>{MP.reveal(0);MP.hot(0)},t2+NR*130);
  const t3=t2+NR*130+300;
  later(()=>intro.classList.add('slam'),t3);
  later(finishIntro,t3+2300);
@@ -740,7 +745,7 @@ function playIntro(){
 function finishIntro(){
  timers.forEach(clearTimeout);timers=[];
  intro.classList.add('bye');document.body.classList.remove('intro');MP.hot(0);
- if(MP.map&&MP.map.getZoom()<11.5)MP.map.jumpTo(MP.home);
+ MP.reveal(0);if(MP.map&&!MP.map.isMoving())MP.map.fitBounds(BB,{padding:innerWidth>900?{top:40,bottom:40,left:390,right:90}:{top:70,bottom:30,left:20,right:20},duration:0});
  setTimeout(()=>{intro.hidden=true;intro.className=''},700);
  try{sessionStorage.setItem('hl-intro','1')}catch(e){}
 }

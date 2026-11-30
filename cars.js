@@ -25,10 +25,10 @@ window.CARS = {
    7: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // MERCY
    8: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // PARALLAX
    9: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // BRASS
-  10: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // SIXFOOT
-  11: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // LOOPHOLE
-  12: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // STATIC
-  13: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // HYMN
-  14: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // TINDER
-  15: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }  // MERIDIAN
+  10: { name: "BMW M5 Competition", photo: "", model: "", frames: null, paint: "", power: "" }, // SIXFOOT
+  11: { name: "Mercedes-AMG GT", photo: "", model: "", frames: null, paint: "", power: "" }, // LOOPHOLE
+  12: { name: "Honda Civic Type R", photo: "", model: "", frames: null, paint: "", power: "" }, // STATIC
+  13: { name: "Subaru WRX", photo: "", model: "", frames: null, paint: "", power: "" }, // HYMN
+  14: { name: "Ford Falcon", photo: "", model: "", frames: null, paint: "", power: "" }, // TINDER
+  15: { name: "Holden Commodore", photo: "", model: "", frames: null, paint: "", power: "" }  // MERIDIAN
 };
