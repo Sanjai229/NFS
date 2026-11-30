@@ -1,12 +1,12 @@
-# HEATLIST 50
+# BLACKLIST 15
 
-A street racing site: 15 wanted drivers across inner Adelaide. It opens with a police-radio intro, then a turf map of 70 real suburbs. Each racer owns 4-5 suburbs. The map is a live 3D night city. Click a turf or name to open a game-style profile screen: 1 Profile, 2 Race stats, 3 View car (keys or buttons). Members and Cars tabs list everyone by rank.
+A street racing site: 15 wanted drivers across inner Adelaide. It opens with a police-radio intro, then a live street map (MapLibre + OpenFreeMap, free, no key) with every suburb pinned and shaded in its racer's colour. Search a suburb or racer, tap a pin for the suburb card, then open the game-style profile: 1 Profile, 2 Race stats, 3 View car. Members and Cars tabs list everyone by rank.
 
 ## Files
 
 - `index.html` - the site
 - `racers.js` - the 15 racers (names, turf suburbs, bios, thoughts, blind spots)
-- `map.js` - Adelaide suburb shapes (don't edit)
+- `map.js` and `suburbs.js` - Adelaide suburb shapes (don't edit)
 - `cars.js` - your car feed, one slot per racer
 - `cars/` - put your car photos and 3D models here
 - `people/` - put racer portraits here
