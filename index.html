@@ -163,7 +163,7 @@ a{color:var(--blue)}
 .biobox p{margin:0 0 12px;font:800 18px/1.45 Barlow,sans-serif}
 .biobox .th{color:var(--acc);font-style:italic}
 .portrait{position:absolute;right:0;top:0;bottom:0;width:52%;margin:0;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:saturate(.7) contrast(1.15) sepia(.18) hue-rotate(28deg) brightness(.9)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:contrast(1.06) saturate(.95) brightness(.93)}
 .portrait svg.sil{position:absolute;right:4%;bottom:0;height:94%}
 .portrait .sig{position:absolute;right:9%;bottom:12%;font:clamp(36px,5vw,64px)/1 var(--tag);color:var(--rc);transform:rotate(-8deg);text-shadow:0 3px 12px #000;filter:brightness(1.2)}
 .portrait .soon{position:absolute;right:8%;top:16px;font-size:13px;color:var(--mute)}
@@ -191,6 +191,7 @@ a{color:var(--blue)}
 .turf svg path{fill:#1f271c;stroke:#0a0e09;stroke-width:.35}
 .turf svg path.mine{fill:var(--rc);filter:drop-shadow(0 0 .15px var(--rc))}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span.m{background:var(--rc);color:#0a0e09;border-color:var(--rc)}
 .chips span{border:1px solid color-mix(in srgb,var(--rc) 60%,transparent);background:color-mix(in srgb,var(--rc) 14%,transparent);padding:2px 10px;font-size:14px;font-weight:700}
 .h2h-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .h2h-top label{color:var(--mute)}
@@ -237,6 +238,8 @@ a{color:var(--blue)}
 .keys button.on kbd{border-color:var(--acc);color:var(--acc)}
 .keys button:disabled{opacity:.35}
 
+
+.turf svg path.mine{opacity:.55}.turf svg path.mn{opacity:1;stroke:#fff;stroke-width:.8}
 
 .scr{--line:rgba(220,240,180,.14);--mute:#a3aa95;--ink:#eef2e4;--acc:#d9f24a;color:var(--ink)}
 .scr .heat i{background:#2a3125}.scr .heat i.on{background:var(--red);box-shadow:0 0 8px var(--red)}
@@ -390,6 +393,7 @@ RS.forEach((r,i)=>{
  r.at={};ATTR.forEach(([k])=>{let v=58+s*32+(g()-.5)*10;if(k===r.f)v+=9;if(k===r.w)v-=15;r.at[k]=Math.round(Math.max(30,Math.min(99,v)))});
  r.tier=TIERS.find(t=>r.rank>=t[0]&&r.rank<=t[1])[2];
  r.turf=(Array.isArray(r.turf)&&r.turf.length?r.turf:[r.d]).map(String);
+ r.main=(Array.isArray(r.main)&&r.main.length?r.main:[r.d]).map(String);
  r.car=Object.assign({name:'',photo:'',model:'',sketchfab:'',credit:'',frames:null,paint:'',power:''},CARS[r.rank]||{});
 });
 const byRank=n=>RS[n-1];
@@ -405,7 +409,7 @@ const PIN=c=>`<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 39C15 39 
 
 /* suburb data + owners */
 const owner={};RS.forEach(r=>r.turf.forEach(n=>{const k=n.toUpperCase();if(!owner[k])owner[k]=r}));
-SUBS.features.forEach(f=>{const r=owner[f.properties.name.toUpperCase()];f.properties.r=r?r.rank:0;f.properties.color=r?r.rc:'#9aa0a6'});
+SUBS.features.forEach(f=>{const nm=f.properties.name.toUpperCase(),r=owner[nm];f.properties.r=r?r.rank:0;f.properties.color=r?r.rc:'#9aa0a6';f.properties.main=r&&r.main.some(m=>m.toUpperCase()===nm)?1:0});
 const subByName={};SUBS.features.forEach(f=>subByName[f.properties.name.toUpperCase()]=f);
 const bboxOf=feats=>{let b=[180,90,-180,-90];const add=c=>{if(typeof c[0]==='number'){b[0]=Math.min(b[0],c[0]);b[1]=Math.min(b[1],c[1]);b[2]=Math.max(b[2],c[0]);b[3]=Math.max(b[3],c[1])}else c.forEach(add)};feats.forEach(f=>add(f.geometry.coordinates));return [[b[0],b[1]],[b[2],b[3]]]};
 RS.forEach(r=>{r.feats=r.turf.map(n=>subByName[n.toUpperCase()]).filter(Boolean)});
@@ -415,7 +419,7 @@ const list=$('#list');
 function renderList(){
  const total=RS.reduce((s,r)=>s+r.bounty,0);
  list.innerHTML=`<div class="lhead"><h1>THE <b>BLACKLIST</b></h1><p>${NR} drivers · ${SUBS.features.length} suburbs · ${money(total)} in bounties</p><button class="lnk" id="replay">Replay the intro</button></div>
- <div class="lbody">${RS.map(r=>`<button class="lrow" data-r="${r.rank}" style="--rc:${r.rc}"><span class="n">${r.rank}</span><span><b>${esc(r.a)}</b><small>${esc(r.turf.join(', '))}</small></span><em>${money(r.bounty)}</em></button>`).join('')}</div>`;
+ <div class="lbody">${RS.map(r=>`<button class="lrow" data-r="${r.rank}" style="--rc:${r.rc}"><span class="n">${r.rank}</span><span><b>${esc(r.a)}</b><small>${esc(r.main.join(', '))} · ${r.turf.length} suburbs</small></span><em>${money(r.bounty)}</em></button>`).join('')}</div>`;
 }
 list.addEventListener('click',e=>{if(e.target.closest('#replay'))return playIntro();const row=e.target.closest('.lrow');if(row)go('racer-'+row.dataset.r)});
 list.addEventListener('pointerover',e=>{const row=e.target.closest('.lrow');MP.hot(row?+row.dataset.r:0)});
@@ -446,7 +450,7 @@ const MP={hot(){},focusSub(){},focusRacer(){},reveal(){},reset(){},closePop(){},
  const styleTimer=setTimeout(()=>{if(!map.isStyleLoaded())useFallback()},9000);
  function useFallback(){if(!base)return;base=false;wrap.classList.add('nobase');map.setStyle(FALLBACK);wrap.insertAdjacentHTML('beforeend','<p class="float basenote">Street map offline here. It shows on the live site.</p>')}
  map.on('error',e=>{if(!map.isStyleLoaded()&&e&&e.error&&/style|Failed to fetch|NetworkError/i.test(String(e.error.message||'')))useFallback()});
- const pts={type:'FeatureCollection',features:SUBS.features.map(f=>({type:'Feature',properties:{name:f.properties.name,r:f.properties.r},geometry:{type:'Point',coordinates:[f.properties.lon,f.properties.lat]}}))};
+ const pts={type:'FeatureCollection',features:SUBS.features.map(f=>({type:'Feature',properties:{name:f.properties.name,r:f.properties.r,main:f.properties.main},geometry:{type:'Point',coordinates:[f.properties.lon,f.properties.lat]}}))};
  // pin images, one per racer colour
  const pinImg=c=>{const s=2,W=30*s,H=40*s,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.scale(s,s);
   x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=3;x.shadowOffsetY=1.5;
@@ -461,14 +465,17 @@ const MP={hot(){},focusSub(){},focusRacer(){},reveal(){},reset(){},closePop(){},
   map.addSource('turf',{type:'geojson',data:SUBS});
   map.addSource('subpts',{type:'geojson',data:pts});
   const vis=revealAt?['>=',['get','r'],revealAt]:null;
-  map.addLayer({id:'turf-fill',type:'fill',source:'turf',...(vis?{filter:vis}:{}),paint:{'fill-color':['get','color'],'fill-opacity':['interpolate',['linear'],['zoom'],9,base?.38:.6,13,base?.2:.5]}},before);
+  map.addLayer({id:'turf-fill',type:'fill',source:'turf',...(vis?{filter:vis}:{}),paint:{'fill-color':['get','color'],'fill-opacity':['interpolate',['linear'],['zoom'],9,['case',['==',['get','main'],1],base?.62:.85,base?.26:.45],13,['case',['==',['get','main'],1],base?.55:.8,base?.14:.35]]}},before);
   map.addLayer({id:'turf-hot',type:'fill',source:'turf',filter:['==',['get','r'],-1],paint:{'fill-color':['get','color'],'fill-opacity':base?.55:.85}},before);
   map.addLayer({id:'turf-case',type:'line',source:'turf',...(vis?{filter:vis}:{}),paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],9,.6,14,3.5],'line-opacity':.85}},before);
   map.addLayer({id:'turf-line',type:'line',source:'turf',...(vis?{filter:vis}:{}),paint:{'line-color':['get','color'],'line-width':['interpolate',['linear'],['zoom'],9,.4,15,2.6]}},before);
+  const mf=vis?['all',['==',['get','main'],1],vis]:['==',['get','main'],1];
+  map.addLayer({id:'main-case',type:'line',source:'turf',filter:mf,paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],9,2.5,15,6]}},before);
+  map.addLayer({id:'main-line',type:'line',source:'turf',filter:mf,paint:{'line-color':['get','color'],'line-width':['interpolate',['linear'],['zoom'],9,1.4,15,3.4]}},before);
   if(base)['label_other','label_village','label_town'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility','none')});
-  map.addLayer({id:'pins',type:'symbol',source:'subpts',minzoom:10.4,...(vis?{filter:vis}:{}),
-   layout:{'icon-image':['concat','pin-',['to-string',['get','r']]],'icon-anchor':'bottom','icon-size':['interpolate',['linear'],['zoom'],10.4,.55,12.5,.85,15,1.05],'icon-allow-overlap':true,'icon-ignore-placement':true,
-    ...(base?{'text-field':['step',['zoom'],'',11.2,['get','name']],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],11.2,10.5,15,14.5],'text-offset':[0,.25],'text-anchor':'top','text-optional':true,'text-padding':3}:{})},
+  map.addLayer({id:'pins',type:'symbol',source:'subpts',filter:mf,
+   layout:{'icon-image':['concat','pin-',['to-string',['get','r']]],'icon-anchor':'bottom','icon-size':['interpolate',['linear'],['zoom'],8,.55,11,.8,15,1.05],'icon-allow-overlap':true,'icon-ignore-placement':true,
+    ...(base?{'text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],8,11,15,15],'text-offset':[0,.25],'text-anchor':'top','text-optional':true,'text-padding':3}:{})},
    paint:base?{'text-color':'#1d2330','text-halo-color':'#fff','text-halo-width':1.8}:{}});
   MP.ready=true;
  }
@@ -488,7 +495,7 @@ const MP={hot(){},focusSub(){},focusRacer(){},reveal(){},reset(){},closePop(){},
  function openPop(name){const f=subByName[name.toUpperCase()];if(!f)return;const p=f.properties,r=byRank(p.r);popAt=[p.lon,p.lat];
   pop.style.setProperty('--rc',p.color);
   pop.innerHTML=`<div class="hd"><small>Suburb</small><h3>${esc(p.name)}</h3><button class="x" id="popx" aria-label="Close">&times;</button></div><div class="bd">`+
-   (r?`<div class="pwho"><div class="av">${picHTML(r)}</div><div><b>#${r.rank} ${esc(r.a)}</b><span>runs this turf · ${r.turf.length} suburbs</span></div></div>
+   (r?`<div class="pwho"><div class="av">${picHTML(r)}</div><div><b>#${r.rank} ${esc(r.a)}</b><span>${p.main?'One of their main areas':'Part of their turf · main area: '+esc(r.main.join(', '))}</span></div></div>
    <div class="pst"><span>Bounty<br><b>${money(r.bounty)}</b></span><span>Win rate<br><b>${Math.round(r.wr*100)}%</b></span>${heatHTML(r.heat)}</div>
    <div class="pbtn"><button class="btn red" data-go="racer-${r.rank}">View profile</button><button class="btn ghost" data-go="car-${r.rank}">Car</button></div>`
    :`<p style="margin:0">No racer runs ${esc(p.name)} yet.</p>`)+`</div>`;
@@ -502,7 +509,7 @@ const MP={hot(){},focusSub(){},focusRacer(){},reveal(){},reset(){},closePop(){},
   map.once('moveend',()=>openPop(f.properties.name))};
  MP.focusRacer=n=>{const r=byRank(n);if(!r||!r.feats.length)return;MP.closePop();map.fitBounds(bboxOf(r.feats),{padding:padding(),duration:reduce?0:1400});MP.hot(n)};
  MP.reset=()=>{MP.closePop();map.fitBounds(BB,{padding:padding(),duration:reduce?0:1200})};
- MP.reveal=k=>{revealAt=k;if(!map.getLayer('turf-fill'))return;const f=k?['>=',['get','r'],k]:null;['turf-fill','turf-case','turf-line','pins'].forEach(l=>map.setFilter(l,f))};
+ MP.reveal=k=>{revealAt=k;if(!map.getLayer('turf-fill'))return;const f=k?['>=',['get','r'],k]:null,m=['==',['get','main'],1];['turf-fill','turf-case','turf-line'].forEach(l=>map.setFilter(l,f));['main-case','main-line','pins'].forEach(l=>map.setFilter(l,f?['all',m,f]:m))};
  MP.intro=on=>{if(on){MP.reveal(99);map.jumpTo({center:map.getCenter(),zoom:Math.max(7,map.getZoom()-2.2)})}};
  MP.fly=()=>map.fitBounds(BB,{padding:padding(),duration:3400,curve:1.3});
  $('#zin').onclick=()=>map.zoomIn();$('#zout').onclick=()=>map.zoomOut();$('#recenter').onclick=MP.reset;
@@ -514,7 +521,7 @@ function renderMembers(){
  const so=$('#msort').value,key={rank:r=>r.rank,bounty:r=>-r.bounty,wr:r=>-r.wr,top:r=>-r.top}[so];
  $('#mgrid').innerHTML=RS.slice().sort((a,b)=>key(a)-key(b)).map(r=>`<button class="card" data-r="${r.rank}" style="--rc:${r.rc}">
   <div class="pic">${picHTML(r)}<span class="rk">#${r.rank}</span><span class="sig">${esc(r.a)}</span></div>
-  <div class="cbody"><h2>${esc(r.a)}</h2><span class="sub">${esc(r.n)} · ${esc(r.d)} · ${r.turf.length} suburbs</span>
+  <div class="cbody"><h2>${esc(r.a)}</h2><span class="sub">${esc(r.n)} · ${esc(r.main.join(', '))}</span>
   <span class="sub">Ride: ${esc(r.car.name||'slot open')} · Win rate ${Math.round(r.wr*100)}%</span>
   <div class="crow"><div><small>Bounty</small><br><b>${money(r.bounty)}</b></div>${heatHTML(r.heat)}</div></div></button>`).join('');
 }
@@ -522,7 +529,7 @@ function renderCars(){
  $('#cgrid').innerHTML=RS.map(r=>{const c=r.car,t=c.model||c.sketchfab?'3D model':c.frames?'Photo 360':c.photo?'Photo':'Slot open';
   return `<button class="card" data-car="${r.rank}" style="--rc:${r.rc}"><div class="carimg">${c.photo?`<img src="${esc(c.photo)}" alt="${esc(c.name||r.a+"'s car")}" loading="lazy">`:carSVG(c.paint||r.rc)}
   <span class="badge">${t}</span><span class="badge r">#${r.rank}</span></div>
-  <div class="cbody"><h2>${esc(c.name||'Car slot open')}</h2><span class="sub">Driven by ${esc(r.a)} · ${esc(r.d)}</span>
+  <div class="cbody"><h2>${esc(c.name||'Car slot open')}</h2><span class="sub">Driven by ${esc(r.a)} · ${esc(r.main[0])}</span>
   <div class="crow"><span>${esc(c.power||'Favourite race: '+r.e)}</span><span class="btn" style="display:inline-grid;place-items:center">360 view</span></div></div></button>`}).join('');
 }
 $('#msort').onchange=renderMembers;
@@ -540,15 +547,15 @@ function miniMap(r){
  if(!MINI){const k=Math.cos(34.9*Math.PI/180),[[x0,y0],[x1,y1]]=BB,P=c=>((c[0]-x0)*k*1000).toFixed(1)+' '+((y1-c[1])*1000).toFixed(1);
   const ring=rg=>'M'+rg.map(P).join('L')+'Z';
   MINI={w:((x1-x0)*k*1000).toFixed(0),h:((y1-y0)*1000).toFixed(0),paths:SUBS.features.map(f=>({n:f.properties.name.toUpperCase(),d:(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).map(poly=>poly.map(ring).join('')).join('')}))}}
- const own=new Set(r.turf.map(n=>n.toUpperCase()));
- return `<svg viewBox="0 0 ${MINI.w} ${MINI.h}" aria-label="${esc(r.a)}'s turf">${MINI.paths.map(p=>`<path d="${p.d}"${own.has(p.n)?' class="mine"':''}/>`).join('')}</svg>`}
+ const own=new Set(r.turf.map(n=>n.toUpperCase())),mn=new Set(r.main.map(n=>n.toUpperCase()));
+ return `<svg viewBox="0 0 ${MINI.w} ${MINI.h}" aria-label="${esc(r.a)}'s turf">${MINI.paths.map(p=>`<path d="${p.d}"${mn.has(p.n)?' class="mine mn"':own.has(p.n)?' class="mine"':''}/>`).join('')}</svg>`}
 function renderBio(){
  const r=byRank(cur),c=r.car;
  $('#s-bio').innerHTML=`<div class="bio-wrap"><div class="who">
   <h2>blacklist ${r.rank}</h2>
   <p class="nm">${esc(r.n)}<b>${esc(r.a)}</b></p>
   <dl class="facts"><dt>Ride:</dt><dd>${esc(c.name||'Unknown, for now')}</dd><dt>Strength:</dt><dd>${esc(STRONG[r.f]||'Everything')}</dd><dt>Weakness:</dt><dd>${esc(STRONG[r.w]||'None known')}</dd>
-  <dt>Turf:</dt><dd>${esc(r.turf.join(', '))}</dd><dt>Bounty:</dt><dd style="color:var(--acc)">${money(r.bounty)} &nbsp;${heatHTML(r.heat)}</dd></dl>
+  <dt>Main area:</dt><dd>${esc(r.main.join(', '))}</dd><dt>Turf:</dt><dd>${r.turf.length} suburbs</dd><dt>Bounty:</dt><dd style="color:var(--acc)">${money(r.bounty)} &nbsp;${heatHTML(r.heat)}</dd></dl>
   <div class="biobox"><h3>bio:</h3><p>${esc(r.b)}</p><p>${esc(r.x)}</p><p class="th">&ldquo;${esc(r.t)}&rdquo;</p></div></div>
   <figure class="portrait">${picHTML(r)}${r.pic?'':'<span class="soon">Portrait coming soon</span>'}<figcaption class="sig">${esc(r.a)}</figcaption></figure></div>`;
 }
@@ -561,7 +568,7 @@ function renderStats(){
    [units==='kmh'?'0-100 km/h':'0-60 mph',(units==='kmh'?r.z100:r.z100*.94).toFixed(2)+'<em>s</em>'],['Quarter mile',r.qm.toFixed(2)+'<em>s</em>'],['Chases escaped',r.pursuits],['City damage',money(r.damage)]]
    .map(([l,v])=>`<div class="tile"><small>${l}</small><b>${v}</b></div>`).join('')}</div></div>
   <div><div class="gl">${ATTR.map(([k,l])=>`<div class="bar"><span>${l}</span><div class="tr"><i style="width:${r.at[k]}%"></i></div><b>${r.at[k]}</b></div>`).join('')}</div>
-  <div class="gl turf" style="margin-top:8px">${miniMap(r)}<div><p class="kick" style="margin-bottom:8px">Turf, ${r.turf.length} suburbs</p><div class="chips">${r.turf.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div></div></div></div>
+  <div class="gl turf" style="margin-top:8px">${miniMap(r)}<div><p class="kick" style="margin-bottom:8px">Turf, ${r.turf.length} suburbs</p><div class="chips">${r.turf.map(n=>`<span${r.main.includes(n)?' class="m"':''}>${esc(n)}</span>`).join('')}</div></div></div></div></div>
  <h3>call out a rival</h3>
  <div class="gl h2h"><div class="h2h-top"><label for="rv">Race</label>
   <select id="rv">${RS.filter(x=>x.rank!==cur).map(x=>`<option value="${x.rank}" ${x===rival?'selected':''}>#${x.rank} ${esc(x.a)}</option>`).join('')}</select>

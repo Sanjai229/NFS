@@ -16,7 +16,7 @@
 window.CARS = {
    1: { name: "Nissan GT-R GT3", photo: "", model: "", frames: null, paint: "", power: "",
         sketchfab: "https://sketchfab.com/3d-models/nissan-gtr-gt3-12eb5aa466d64490943c6c5d5e60c660",
-        credit: "Nissan GTR GT3 by blackdesignen" }, // VESPER
+        credit: "Nissan GTR GT3 by blackdesignen" }, // PAIN
    2: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // KINGFISHER
    3: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // HALF-LIFE
    4: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // UNDERTOW
