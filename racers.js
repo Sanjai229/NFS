@@ -8,9 +8,10 @@
 // f = strongest skill, w = weakest skill (spd, acc, hnd, ner, agg, eva)
 // col = colour of the placeholder car until you add your own
 // pic = portrait for the profile screen, e.g. "people/01.jpg" (leave "" for the silhouette)
+// pos / ppos = optional photo framing on the cards / on the profile, e.g. "50% 0%" (top) or "50% 40%" (lower)
 // o = optional fixed numbers that override the generated stats
 window.RACERS = [
-{a:"PAIN",n:"Real name unknown",d:"Adelaide",c:"No crew",e:"Sprint",f:"eva",w:"agg",col:"#e8e8e8",pic:"people/01.jpg",
+{a:"PAIN",n:"Real name unknown",d:"Adelaide",c:"No crew",e:"Sprint",f:"eva",w:"agg",col:"#e8e8e8",pic:"people/01.jpg",pos:"50% 40%",ppos:"50% 28%",
  main:["Adelaide"],
  turf:[
    "Adelaide","Ascot Park","Clarence Park","Dulwich","Eastwood","Edwardstown","Forestville","Glandore",
@@ -140,7 +141,7 @@ window.RACERS = [
  t:"Every engine has a note. Mine just happens to be in tune.",
  b:"Rhylee plays the organ at St. Brannock's on Sunday mornings. He started the Low Choir crew, and they race to music. He can hear a car about to fail from three cars back.",
  x:"He is too calm. He rarely pushes until the last lap, and sometimes that is too late."},
-{a:"ROURKE",n:"Callie Rourke",d:"Smithfield",c:"No crew",e:"Drag",f:"agg",w:"hnd",col:"#ff5a1f",pic:"people/14.jpg",
+{a:"ROURKE",n:"Callie Rourke",d:"Smithfield",c:"No crew",e:"Drag",f:"agg",w:"hnd",col:"#ff5a1f",pic:"people/14.jpg",pos:"50% 0%",
  main:["Smithfield","Elizabeth"],
  turf:[
    "Smithfield","Elizabeth","Andrews Farm","Angle Vale","Blakeview","Craigmore","Davoren Park",

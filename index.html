@@ -405,7 +405,8 @@ const heatHTML=h=>`<span class="heat" aria-label="Heat ${h} of 5">${[1,2,3,4,5].
 const speed=r=>units==='kmh'?r.top:Math.round(r.top*.6214);
 const uLab=()=>units==='kmh'?'km/h':'mph';
 const sil=c=>`<svg class="sil" viewBox="0 0 200 240" aria-hidden="true"><defs><linearGradient id="sg${c.slice(1)}" x1="0" x2="1"><stop offset="0" stop-color="#05070a"/><stop offset=".8" stop-color="#151b13"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><g fill="url(#sg${c.slice(1)})"><ellipse cx="104" cy="74" rx="36" ry="44"/><path d="M86 108h34l4 30H82z"/><path d="M8 240c6-62 40-92 96-96 56 4 90 34 96 96z"/></g><path d="M140 52c4 14 2 32-6 46M196 240c-4-50-26-80-58-90" stroke="${c}" stroke-width="3" fill="none" opacity=".8"/></svg>`;
-const picHTML=r=>r.pic?`<img src="${esc(r.pic)}" alt="${esc(r.a)} portrait" loading="lazy">`:sil(r.rc);
+const posOK=v=>/^[0-9. %a-z]{1,30}$/i.test(String(v||''));
+const picHTML=(r,where)=>{if(!r.pic)return sil(r.rc);const pos=where==='profile'?r.ppos:r.pos;return `<img src="${esc(r.pic)}" alt="${esc(r.a)} portrait" loading="lazy"${pos&&posOK(pos)?` style="object-position:${pos}"`:''}>`};
 const carSVG=c=>`<svg viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="110" cy="72" rx="96" ry="6" fill="rgba(0,0,0,.18)"/><path d="M14 58c0-10 6-15 18-17l30-5 26-15c10-5 22-7 40-7 18 0 30 3 42 12l18 11c12 2 18 7 18 14v7c0 3-2 5-5 5H19c-3 0-5-2-5-5z" fill="${c}"/><path d="M92 24c8-4 18-5 34-5 14 0 24 2 32 9l8 7H76z" fill="#1b1e25" opacity=".85"/><circle cx="58" cy="64" r="13" fill="#1b1e25"/><circle cx="58" cy="64" r="6" fill="#c9ccd2"/><circle cx="168" cy="64" r="13" fill="#1b1e25"/><circle cx="168" cy="64" r="6" fill="#c9ccd2"/><rect x="196" y="44" width="10" height="5" rx="2" fill="#fff6c8"/><rect x="14" y="44" width="8" height="5" rx="2" fill="#ff5a4a"/></svg>`;
 const PIN=c=>`<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 39C15 39 2 23.5 2 14a13 13 0 0 1 26 0c0 9.5-13 25-13 25z" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5.2" fill="#fff"/></svg>`;
 
@@ -560,7 +561,7 @@ function renderBio(){
   <dl class="facts"><dt>Ride:</dt><dd>${esc(c.name||'Unknown, for now')}</dd><dt>Strength:</dt><dd>${esc(STRONG[r.f]||'Everything')}</dd><dt>Weakness:</dt><dd>${esc(STRONG[r.w]||'None known')}</dd>
   <dt>Main area:</dt><dd>${esc(r.main.join(', '))}</dd><dt>Turf:</dt><dd>${r.turf.length} suburbs</dd><dt>Bounty:</dt><dd style="color:var(--acc)">${money(r.bounty)} &nbsp;${heatHTML(r.heat)}</dd></dl>
   <div class="biobox"><h3>bio:</h3><p>${esc(r.b)}</p><p>${esc(r.x)}</p><p class="th">&ldquo;${esc(r.t)}&rdquo;</p></div></div>
-  <figure class="portrait">${picHTML(r)}${r.pic?'':'<span class="soon">Portrait coming soon</span>'}<figcaption class="sig">${esc(r.a)}</figcaption></figure></div>`;
+  <figure class="portrait">${picHTML(r,'profile')}${r.pic?'':'<span class="soon">Portrait coming soon</span>'}<figcaption class="sig">${esc(r.a)}</figcaption></figure></div>`;
 }
 function renderStats(){
  const r=byRank(cur),rival=byRank(cur>1?cur-1:2);
