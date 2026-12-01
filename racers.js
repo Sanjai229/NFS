@@ -113,6 +113,7 @@ window.RACERS = [
    "Seaford","Noarlunga Centre","Christie Downs","Christies Beach","Hackham","Hackham West","Huntfield Heights",
    "Moana","Noarlunga Downs","O'Sullivan Beach","Old Noarlunga","Port Noarlunga","Port Noarlunga South",
    "Seaford Heights","Seaford Meadows","Seaford Rise"],
+ pol:"Moderate",crowd:"Elite",
  t:"You won't see the flash coming. You'll only know I was there.",
  b:["Minato is a troublesome guy who originally came all the way from Seoul and somehow ended up making Adelaide his playground. His past is anything but clean. He's rumoured to have taken countless lives and claimed territories wherever he went. But there's more to him than trouble and violence. Just like his name suggests, he's known as the Yellow Flash. When he makes his move, things happen before anyone even realises he's there.",
     "He drives an imported Camaro, a car that's almost impossible to mistake for anything else on the streets. That's exactly why he rarely shows up unless someone gives him a reason to. He doesn't go looking for attention, and you won't see him cruising around just for fun. But once you get his attention, expect the Yellow Flash to arrive."]},

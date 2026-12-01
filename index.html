@@ -149,7 +149,7 @@ a{color:var(--blue)}
 .screen.on{opacity:1;visibility:visible;animation:wipe .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0);transform:skewX(-4deg) translateX(-20px)}to{clip-path:inset(0 0 0 0);transform:none}}
 .bio-wrap{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
-.who{position:relative;z-index:2;padding:clamp(24px,5vh,56px) 0 30px max(5vw,20px);text-shadow:0 2px 6px #000}
+.who{position:relative;z-index:2;grid-column:1;grid-row:1;padding:clamp(24px,5vh,56px) 0 30px max(5vw,20px);text-shadow:0 2px 6px #000}
 .who h2{font:700 clamp(54px,8vw,100px)/.9 var(--bl);margin:0;color:#f4f6ea}
 .who .nm{margin:6px 0 18px;font:800 clamp(20px,2.2vw,26px)/1.2 Barlow,sans-serif}
 .who .nm b{color:var(--rc);filter:brightness(1.25);margin-left:6px;font-weight:800}
@@ -168,7 +168,7 @@ a{color:var(--blue)}
 .tiers{display:inline-flex;gap:4px;margin-left:10px;vertical-align:middle}
 .tiers i{font:800 11px/1 Barlow,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;transform:skewX(-14deg);background:rgba(255,255,255,.08);color:#7d8574}
 .tiers i.on{background:var(--acc);color:#0b0f09}
-.portrait{position:absolute;right:0;top:0;bottom:0;width:52%;margin:0;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.portrait{position:sticky;top:0;grid-column:2;grid-row:1;align-self:start;height:calc(100vh - var(--keys));height:calc(100dvh - var(--keys));margin:0 0 0 -9.5%;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:contrast(1.06) saturate(.95) brightness(.93)}
 .portrait svg.sil{position:absolute;right:4%;bottom:0;height:94%}
 .portrait .sig{position:absolute;right:9%;bottom:12%;font:clamp(36px,5vw,64px)/1 var(--tag);color:var(--rc);transform:rotate(-8deg);text-shadow:0 3px 12px #000;filter:brightness(1.2)}
