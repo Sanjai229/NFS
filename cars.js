@@ -17,16 +17,16 @@ window.CARS = {
    1: { name: "Nissan GT-R GT3", photo: "cars/01.jpg", model: "", frames: null, paint: "", power: "",
         sketchfab: "https://sketchfab.com/3d-models/nissan-gtr-gt3-12eb5aa466d64490943c6c5d5e60c660",
         credit: "Nissan GTR GT3 by blackdesignen" }, // PAIN
-   2: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // OYELARAN
-   3: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // SANADA
+   2: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // SILVERSTONE
+   3: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // STEELE
    4: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // BELL
    5: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // VARGA
    6: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // LINDQVIST
    7: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // REYES
    8: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // PARK
    9: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // CRANE
-  10: { name: "BMW M5 Competition", photo: "", model: "", frames: null, paint: "", power: "" }, // NAMIKAZE
-  11: { name: "Mercedes-AMG GT", photo: "", model: "", frames: null, paint: "", power: "" }, // MOONVEIL
+  10: { name: "Chevrolet Camaro", photo: "", model: "", frames: null, paint: "", power: "" }, // NAMIKAZE
+  11: { name: "Mazda MX-5", photo: "", model: "", frames: null, paint: "", power: "" }, // MOONVEIL
   12: { name: "Honda Civic Type R (2024)", photo: "cars/12.jpg", model: "", frames: null, paint: "", power: "",
         sketchfab: "https://sketchfab.com/3d-models/custom-honda-civic-type-r-2024-c36abddc783445fbb00f72356c576fca",
         credit: "Custom Honda Civic Type-R (2024) by Jumping Jax" }, // KAMIKAZE

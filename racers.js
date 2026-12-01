@@ -9,6 +9,11 @@
 // col = colour of the placeholder car until you add your own
 // pic = portrait for the profile screen, e.g. "people/01.jpg" (leave "" for the silhouette)
 // pos / ppos = optional photo framing on the cards / on the profile, e.g. "50% 0%" (top) or "50% 40%" (lower)
+// b = bio. One paragraph as text, or several as a list: ["para 1","para 2"]
+// t = quote shown under the bio (leave out for none), x = extra blind-spot line (optional)
+// pol / crowd = optional "Attraction" section under the bounty
+//        pol: police attraction, e.g. "Minimum"
+//        crowd: crowd attraction, one of "Star", "Elite", "Royal", "Legend" (lowest to highest)
 // o = optional fixed numbers that override the generated stats
 window.RACERS = [
 {a:"PAIN",n:"Real name unknown",d:"Adelaide",c:"No crew",e:"Sprint",f:"eva",w:"agg",col:"#e8e8e8",pic:"people/01.jpg",pos:"50% 40%",ppos:"50% 28%",
@@ -21,7 +26,7 @@ window.RACERS = [
  t:"The list is not a ladder. It is a waiting room, and I am the door.",
  b:"Nobody knows where he lives or how he got his first car. He has not lost a race in four years, and he has never been caught. People say he only takes a challenge when he is bored.",
  x:"He hates traffic. Pull him into a crowded street and he gets careful."},
-{a:"OYELARAN",n:"Dante Oyelaran",d:"Glen Osmond",c:"No crew",e:"Canyon",f:"hnd",w:"acc",col:"#1e7fd8",pic:"",
+{a:"SILVERSTONE",n:"Isaac Silverstone",d:"Glen Osmond",c:"No crew",e:"Canyon",f:"hnd",w:"acc",col:"#1e7fd8",pic:"",
  main:["Glen Osmond","Mitcham"],
  turf:[
    "Glen Osmond","Mitcham","Beaumont","Belair","Brown Hill Creek","Burnside","Clapham","Clarence Gardens",
@@ -31,7 +36,7 @@ window.RACERS = [
  t:"Every corner asks a question. I answered all of them years ago.",
  b:"A former rally driver, banned for life after a crash that was never his fault. He came to Adelaide to prove the ban wrong. He drives the hills roads like he is reading them out loud.",
  x:"Slow off the line. Beat him in the first 300 metres or not at all."},
-{a:"SANADA",n:"Riko Sanada",d:"North Adelaide",c:"Wingfield Union",e:"Drag",f:"acc",w:"hnd",col:"#9be22d",pic:"",
+{a:"STEELE",n:"Ronnie Steele",d:"North Adelaide",c:"Wingfield Union",e:"Drag",f:"acc",w:"hnd",col:"#9be22d",pic:"",
  main:["North Adelaide"],
  turf:[
    "North Adelaide","Bowden","Brompton","College Park","Collinswood","Croydon","Devon Park","Dudley Park",
@@ -39,7 +44,7 @@ window.RACERS = [
    "Nailsworth","Norwood","Ovingham","Renown Park","Ridleyton","St Peters","Stepney","Thorngate",
    "Welland","West Hindmarsh"],
  t:"Fuel is just chemistry with a temper.",
- b:"Riko works in a lab by day and mixes her own fuel at night. Her car launches so hard it has bent two gearboxes this year. Mechanics all over the city call her before they call anyone else.",
+ b:"Ronnie works in a lab by day and mixes her own fuel at night. Her car launches so hard it has bent two gearboxes this year. Mechanics all over the city call her before they call anyone else.",
  x:"Her setups are fragile. Long races break her car before they break her."},
 {a:"BELL",n:"Marcus Bell",d:"Port Adelaide",c:"Port River Kings",e:"Drag",f:"spd",w:"hnd",col:"#0f5c5a",pic:"",
  main:["Port Adelaide","Semaphore"],
@@ -102,15 +107,15 @@ window.RACERS = [
  t:"Young drivers have fast cars. Old drivers have fast hands.",
  b:"At 61, Otis is the oldest name on the list. He raced these streets before half the list was born. He still wears the same leather gloves from his first race in 1989.",
  x:"His eyes are not what they were. Night races in fog hurt him."},
-{a:"NAMIKAZE",n:"Matilda Namikaze",d:"Seaford",c:"No crew",e:"Sprint",f:"ner",w:"hnd",col:"#4a4a3f",pic:"",
+{a:"NAMIKAZE",n:"Minato Namikaze",d:"Seaford",c:"No crew",e:"Sprint",f:"ner",w:"hnd",col:"#4a4a3f",pic:"people/10.jpg",
  main:["Seaford","Noarlunga Centre"],
  turf:[
    "Seaford","Noarlunga Centre","Christie Downs","Christies Beach","Hackham","Hackham West","Huntfield Heights",
    "Moana","Noarlunga Downs","O'Sullivan Beach","Old Noarlunga","Port Noarlunga","Port Noarlunga South",
    "Seaford Heights","Seaford Meadows","Seaford Rise"],
- t:"I already died once. Everything after that is extra time.",
- b:"Matilda was pulled from a crash with no pulse and woke up two days later. She was back in a race car six months after that. She takes risks nobody else on the list will even think about.",
- x:"She overcooks corners. Make her brake late and she often runs wide."},
+ t:"You won't see the flash coming. You'll only know I was there.",
+ b:["Minato is a troublesome guy who originally came all the way from Seoul and somehow ended up making Adelaide his playground. His past is anything but clean. He's rumoured to have taken countless lives and claimed territories wherever he went. But there's more to him than trouble and violence. Just like his name suggests, he's known as the Yellow Flash. When he makes his move, things happen before anyone even realises he's there.",
+    "He drives an imported Camaro, a car that's almost impossible to mistake for anything else on the streets. That's exactly why he rarely shows up unless someone gives him a reason to. He doesn't go looking for attention, and you won't see him cruising around just for fun. But once you get his attention, expect the Yellow Flash to arrive."]},
 {a:"MOONVEIL",n:"Hana Moonveil",d:"Lightsview",c:"The Ledger",e:"Checkpoint",f:"eva",w:"spd",col:"#5b3fa8",pic:"people/11.jpg",
  main:["Lightsview","Dernancourt"],
  turf:[
@@ -118,9 +123,10 @@ window.RACERS = [
    "Gepps Cross","Gilles Plains","Greenacres","Hampstead Gardens","Highbury","Hillcrest","Holden Hill",
    "Hope Valley","Klemzig","Modbury","Newton","Northfield","Northgate","Oakden","Paradise","St Agnes",
    "Tea Tree Gully","Vista","Windsor Gardens","Yatala Vale"],
- t:"Every law has a back door. I just read the fine print.",
- b:"Hana is a lawyer who has never spent a night in a cell. She knows exactly what police can and cannot do. Half the list keeps her number for when things go wrong.",
- x:"Her car is tuned for escape, not top speed. Long straights cost her."},
+ pol:"Minimum",crowd:"Star",
+ t:"I might not be the fastest on the track, but I'm definitely not the one you want to mess with.",
+ b:["Hana is easily one of the most badass girls you'll ever come across. She isn't someone who needs to prove herself with a loud engine or a big reputation. She's got an attitude of her own, and she's not afraid to show it. She's also the partner of Blacklist #3 Ronnie, who happens to be one of Isaac Silverstone's (Blacklist #2) mates. With those connections, it's no surprise that Hana found her way onto Blacklist #11.",
+    "However, let's be honest: when it comes to driving skills, she's still got a long way to go. Compared to the other Blacklist members, her driving isn't quite on their level, and she's not exactly the strongest character on the grid. But one thing's for sure: underestimate her attitude, and you might regret it."]},
 {a:"KAMIKAZE",n:"Jayde Kamikaze",d:"Salisbury",c:"Wingfield Union",e:"Checkpoint",f:"eva",w:"hnd",col:"#d9e021",pic:"people/12.jpg",
  main:["Salisbury"],
  turf:[
@@ -128,9 +134,10 @@ window.RACERS = [
    "Modbury North","Para Vista","Parafield Gardens","Paralowie","Redwood Park","Ridgehaven","Salisbury Downs",
    "Salisbury East","Salisbury Heights","Salisbury North","Salisbury Park","Salisbury Plain","Salisbury South",
    "St Kilda","Surrey Downs","Valley View","Walkley Heights"],
- t:"Police talk too much. I just listen.",
- b:"Jayde built her own scanner that hears every police channel in the city. She knows where the patrols are before they do. She is quiet in person and says almost nothing on race nights.",
- x:"Kill her signal and she is lost. She leans on that radio too much."},
+ pol:"Minimum",crowd:"Elite",
+ t:"An angel on the outside, a fighter on the track, and always ready for the next trip to Europe.",
+ b:["Jayde is known as the Walking Angel. Behind that innocent smile and angelic personality is someone who has worked incredibly hard to earn her place in the racing world. Don't mistake her kindness for weakness. She didn't get this far by luck, and she certainly isn't someone you can easily defeat or mess with.",
+    "She may look sweet and approachable, but once race night begins, that angel shows a different side. Outside the racing scene, though, there's another way to win her over: Europe! She absolutely loves European trips, exploring new places and making memories. So, if racing isn't your thing, forget the competition and ask her about a European getaway. You might just become good friends!"]},
 {a:"KING",n:"Rhylee Bhatia King",d:"Glenelg",c:"Low Choir",e:"Circuit",f:"hnd",w:"agg",col:"#7a1f3d",pic:"people/13.jpg",
  main:["Glenelg","Blackwood","Brighton"],
  turf:[
@@ -138,9 +145,10 @@ window.RACERS = [
    "Coromandel Valley","Craigburn Farm","Dover Gardens","Eden Hills","Glenalta","Glenelg East",
    "Glenelg North","Glenelg South","Glengowrie","Hawthorndene","Hove","Kingston Park","Marino",
    "Morphettville","North Brighton","Pasadena","Seacliff","Somerton Park","South Brighton","Warradale"],
- t:"Every engine has a note. Mine just happens to be in tune.",
- b:"Rhylee plays the organ at St. Brannock's on Sunday mornings. He started the Low Choir crew, and they race to music. He can hear a car about to fail from three cars back.",
- x:"He is too calm. He rarely pushes until the last lap, and sometimes that is too late."},
+ pol:"Minimum",crowd:"Royal",
+ t:"I left my old zone behind, but I never left my loyalty behind.",
+ b:["Rhylee started out as an ordinary retail worker at Seaford Turf, living a life far away from the racing spotlight. But everything changed when rumours began spreading that his best friend, Tye, had mysteriously vanished. What happened next became the stuff of legend. Tye was no longer just a name people remembered; he became known as The King. Rhylee eventually left his old territory, moved beyond his zone and rose to become a star in the racing scene.",
+    "Among all the names on the Blacklist, Rhylee stands apart. He might have a mysterious past, but unlike the others, he is the one guy you can actually trust. No fake promises, no betrayal, no unnecessary drama. When everyone else has an agenda, Rhylee keeps it real."]},
 {a:"ROURKE",n:"Callie Rourke",d:"Smithfield",c:"No crew",e:"Drag",f:"agg",w:"hnd",col:"#ff5a1f",pic:"people/14.jpg",pos:"50% 0%",
  main:["Smithfield","Elizabeth"],
  turf:[
@@ -149,16 +157,17 @@ window.RACERS = [
    "Elizabeth Park","Elizabeth South","Elizabeth Vale","Gawler River","Gould Creek","Hillbank",
    "Macdonald Park","Munno Para","Munno Para West","One Tree Hill","Penfield","Penfield Gardens",
    "Smithfield Plains","Uleybury"],
- t:"If they can't see me through the smoke, they can't see me win.",
- b:"Callie is famous for burnouts that fill whole streets with smoke. Crowds come to her races just for the start. She has been banned from three car parks in Elizabeth.",
- x:"She burns through tyres. Long races leave her with nothing left."},
+ pol:"Minimum",crowd:"Star",
+ t:"Don't judge the driver by her beauty. Wait until you see what she does behind the wheel.",
+ b:["Callie is a beautiful angel, and so is her car. Everything about her looks innocent, elegant and effortlessly stunning. But don't let the pretty face and beautiful ride fool you. Behind that angelic smile is a driver with absolutely no mercy.",
+    "She doesn't need to look dangerous to be dangerous. The moment the engine starts, the angel disappears and the beast takes over. Tyres scream, smoke fills the streets, and everyone else is left watching her disappear."]},
 {a:"STARLING",n:"Aiko Starling",d:"Gawler",c:"No crew",e:"Sprint",f:"hnd",w:"acc",col:"#2f6e3b",pic:"people/15.jpg",
  main:["Gawler"],
  turf:[
    "Gawler","Bibaringa","Buchfelde","Evanston","Evanston Gardens","Evanston Park","Evanston South",
    "Gawler Belt","Gawler East","Gawler South","Gawler West","Hewett","Hillier","Kudla","Munno Para Downs",
    "Reid","Willaston"],
- t:"A map is a guess. I trust the road.",
- b:"Aiko has never used GPS in her life. She knows over 400 shortcuts in Adelaide, and some go through places that are not really roads. She used to deliver bread at 4 am.",
- x:"On a closed circuit her shortcuts are useless."}
+ pol:"Minimum",crowd:"Star",
+ b:["Aiko has never needed GPS in her life. She knows over 400 shortcuts around Adelaide, and some of them probably aren't even legally considered roads. She used to deliver bread at 4 am, so don't mistake her smoking while driving for a lack of driving skills. She can smoke a cigarette, take a shortcut through somewhere Google Maps wouldn't dare to go, and still leave you wondering what just happened.",
+    "And let's not forget the Commodore. Rear-wheel drive, raw power, and a driver who knows every corner of Adelaide. On a closed circuit, those shortcuts might be useless, but trust me, you don't want to underestimate Aiko. She doesn't just drive the Commodore... she makes it look like an extension of herself."]}
 ];
