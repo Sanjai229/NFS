@@ -26,7 +26,7 @@ window.CARS = {
    8: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // PARK
    9: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // CRANE
   10: { name: "BMW M5 Competition", photo: "", model: "", frames: null, paint: "", power: "" }, // NAMIKAZE
-  11: { name: "Mazda MX-5", photo: "", model: "", frames: null, paint: "#ff6fb5", power: "",
+  11: { name: "Mazda MX-5", photo: "cars/11.jpg", model: "", frames: null, paint: "#ff6fb5", power: "",
         sketchfab: "https://sketchfab.com/3d-models/mazda-mx-5-santi-pink-lady-621b0e8fc3f848d884f8e5db95c7cdb7",
         credit: "Mazda MX-5 SANTI Pink Lady by SÄNTI CUSTOMS" }, // MOONVEIL
   12: { name: "Honda Civic Type R (2024)", photo: "cars/12.jpg", model: "", frames: null, paint: "", power: "",
