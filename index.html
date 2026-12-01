@@ -95,7 +95,7 @@ a{color:var(--blue)}
 .pop .bd{padding:12px 16px 16px;position:relative;z-index:1;background:var(--paper)}
 .pwho{display:flex;gap:12px;align-items:center}
 .pwho .av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;background:#1b2018;border:3px solid var(--rc)}
-.pwho .av img,.pwho .av svg{width:100%;height:100%;object-fit:cover}
+.pwho .av img,.pwho .av svg{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .pwho b{font:800 22px/1 var(--disp);letter-spacing:.03em;display:block}
 .pwho span{color:var(--mute);font-size:14px}
 .pst{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:14px;color:var(--mute)}
@@ -121,7 +121,7 @@ a{color:var(--blue)}
 .card{position:relative;background:var(--paper);border:0;border-radius:18px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;box-shadow:0 2px 0 rgba(0,0,0,.03),0 10px 30px rgba(30,25,10,.08);transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,25,10,.16)}
 .pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,color-mix(in srgb,var(--rc) 65%,#fff),var(--rc) 75%)}
-.pic img{width:100%;height:100%;object-fit:cover}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
 .pic svg.sil{position:absolute;right:8%;bottom:0;height:90%}
 .pic .rk{position:absolute;left:14px;top:8px;font:800 64px/1 var(--disp);color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.3)}
 .pic .sig{position:absolute;right:12px;bottom:8px;font:26px/1 var(--tag);color:#fff;transform:rotate(-6deg);text-shadow:0 2px 8px rgba(0,0,0,.45)}
@@ -225,6 +225,8 @@ a{color:var(--blue)}
 .cinfo p{margin:0;color:#c9cfbd;font-weight:700}
 .cinfo p a{pointer-events:auto}
 .cbtns{position:absolute;right:max(3vw,16px);top:22px;display:flex;gap:8px}
+.cbtns .exit{background:var(--acc);color:#0a0e09;border-color:var(--acc);font-weight:800}
+.stage[data-mode=embed] .cbtns .c3d,.stage[data-mode=photo] .cbtns .c3d{display:none}
 .cbtns button{background:rgba(8,12,8,.75);border:1px solid var(--line);padding:0 14px;min-height:44px;font-weight:700}
 .chint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:var(--mute);font-size:14px;background:rgba(8,12,8,.6);padding:4px 12px;white-space:nowrap}
 .cerr{position:absolute;inset:auto 16px 60px 16px;text-align:center;color:#c9cfbd;margin:0}
@@ -333,7 +335,7 @@ body.intro .top,body.intro .float{opacity:0;pointer-events:none}
     <img id="spin" alt="">
     <iframe id="sf" title="3D car model" allow="autoplay; fullscreen; xr-spatial-tracking"></iframe>
     <div class="cinfo"><span class="bl">Ride:</span><h2 id="stCar"></h2><p id="stNote"></p></div>
-    <div class="cbtns c3d"><button id="bSpin">Pause spin</button><button id="bReset">Reset view</button></div>
+    <div class="cbtns"><button id="bSpin" class="c3d">Pause spin</button><button id="bReset" class="c3d">Reset view</button><button id="bExit" class="exit">&times; Exit 360</button></div>
     <p class="chint c3d">Drag to turn · scroll or pinch to zoom</p>
     <p class="cerr" id="stErr" hidden></p>
    </div>
@@ -549,11 +551,12 @@ function miniMap(r){
   MINI={w:((x1-x0)*k*1000).toFixed(0),h:((y1-y0)*1000).toFixed(0),paths:SUBS.features.map(f=>({n:f.properties.name.toUpperCase(),d:(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).map(poly=>poly.map(ring).join('')).join('')}))}}
  const own=new Set(r.turf.map(n=>n.toUpperCase())),mn=new Set(r.main.map(n=>n.toUpperCase()));
  return `<svg viewBox="0 0 ${MINI.w} ${MINI.h}" aria-label="${esc(r.a)}'s turf">${MINI.paths.map(p=>`<path d="${p.d}"${mn.has(p.n)?' class="mine mn"':own.has(p.n)?' class="mine"':''}/>`).join('')}</svg>`}
+function givenName(r){const w=String(r.n).trim().split(/\s+/);return w.length>1&&w[w.length-1].toUpperCase()===String(r.a).toUpperCase()?w.slice(0,-1).join(' '):r.n}
 function renderBio(){
  const r=byRank(cur),c=r.car;
  $('#s-bio').innerHTML=`<div class="bio-wrap"><div class="who">
   <h2>blacklist ${r.rank}</h2>
-  <p class="nm">${esc(r.n)}<b>${esc(r.a)}</b></p>
+  <p class="nm">${esc(givenName(r))}<b>${esc(r.a)}</b></p>
   <dl class="facts"><dt>Ride:</dt><dd>${esc(c.name||'Unknown, for now')}</dd><dt>Strength:</dt><dd>${esc(STRONG[r.f]||'Everything')}</dd><dt>Weakness:</dt><dd>${esc(STRONG[r.w]||'None known')}</dd>
   <dt>Main area:</dt><dd>${esc(r.main.join(', '))}</dd><dt>Turf:</dt><dd>${r.turf.length} suburbs</dd><dt>Bounty:</dt><dd style="color:var(--acc)">${money(r.bounty)} &nbsp;${heatHTML(r.heat)}</dd></dl>
   <div class="biobox"><h3>bio:</h3><p>${esc(r.b)}</p><p>${esc(r.x)}</p><p class="th">&ldquo;${esc(r.t)}&rdquo;</p></div></div>
@@ -723,6 +726,7 @@ addEventListener('keydown',e=>{
  if(!$('#intro').hidden){if(e.key==='Escape'||e.key==='Enter')finishIntro();return}
  if($('#profile').hidden){if(e.key==='Escape')MP.closePop&&MP.closePop();return}
  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key==='Escape'&&scr==='car'){e.preventDefault();return go('racer-'+cur)}
  const k={Escape:'back','1':'bio','2':'stats','3':'car',ArrowLeft:'prev',ArrowRight:'next'}[e.key];
  if(k){const b=$(`.keys [data-k=${k}]`);if(b&&!b.disabled){e.preventDefault();b.click()}}
 });
@@ -757,6 +761,9 @@ function finishIntro(){
  try{sessionStorage.setItem('hl-intro','1')}catch(e){}
 }
 $('#skip').onclick=finishIntro;
+$('#bExit').onclick=()=>go('racer-'+cur);
+/* the Sketchfab player grabs the keyboard when clicked: take it back so Esc, 1-3 and arrows keep working */
+addEventListener('blur',()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.id==='sf'&&!$('#profile').hidden){const k=$('.keys [data-k=car]');k&&k.focus({preventScroll:true})}},60));
 
 /* ---------- START ---------- */
 renderList();route();

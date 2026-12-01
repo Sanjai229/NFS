@@ -20,7 +20,7 @@ window.RACERS = [
  t:"The list is not a ladder. It is a waiting room, and I am the door.",
  b:"Nobody knows where he lives or how he got his first car. He has not lost a race in four years, and he has never been caught. People say he only takes a challenge when he is bored.",
  x:"He hates traffic. Pull him into a crowded street and he gets careful."},
-{a:"KINGFISHER",n:"Dante Oyelaran",d:"Glen Osmond",c:"No crew",e:"Canyon",f:"hnd",w:"acc",col:"#1e7fd8",pic:"",
+{a:"OYELARAN",n:"Dante Oyelaran",d:"Glen Osmond",c:"No crew",e:"Canyon",f:"hnd",w:"acc",col:"#1e7fd8",pic:"",
  main:["Glen Osmond","Mitcham"],
  turf:[
    "Glen Osmond","Mitcham","Beaumont","Belair","Brown Hill Creek","Burnside","Clapham","Clarence Gardens",
@@ -30,7 +30,7 @@ window.RACERS = [
  t:"Every corner asks a question. I answered all of them years ago.",
  b:"A former rally driver, banned for life after a crash that was never his fault. He came to Adelaide to prove the ban wrong. He drives the hills roads like he is reading them out loud.",
  x:"Slow off the line. Beat him in the first 300 metres or not at all."},
-{a:"HALF-LIFE",n:"Riko Sanada",d:"North Adelaide",c:"Wingfield Union",e:"Drag",f:"acc",w:"hnd",col:"#9be22d",pic:"",
+{a:"SANADA",n:"Riko Sanada",d:"North Adelaide",c:"Wingfield Union",e:"Drag",f:"acc",w:"hnd",col:"#9be22d",pic:"",
  main:["North Adelaide"],
  turf:[
    "North Adelaide","Bowden","Brompton","College Park","Collinswood","Croydon","Devon Park","Dudley Park",
@@ -40,7 +40,7 @@ window.RACERS = [
  t:"Fuel is just chemistry with a temper.",
  b:"Riko works in a lab by day and mixes her own fuel at night. Her car launches so hard it has bent two gearboxes this year. Mechanics all over the city call her before they call anyone else.",
  x:"Her setups are fragile. Long races break her car before they break her."},
-{a:"UNDERTOW",n:"Marcus Bell",d:"Port Adelaide",c:"Port River Kings",e:"Drag",f:"spd",w:"hnd",col:"#0f5c5a",pic:"",
+{a:"BELL",n:"Marcus Bell",d:"Port Adelaide",c:"Port River Kings",e:"Drag",f:"spd",w:"hnd",col:"#0f5c5a",pic:"",
  main:["Port Adelaide","Semaphore"],
  turf:[
    "Port Adelaide","Semaphore","Alberton","Athol Park","Birkenhead","Cheltenham","Ethelton","Exeter",
@@ -50,7 +50,7 @@ window.RACERS = [
  t:"The sea doesn't hurry. It just doesn't stop.",
  b:"A crane driver at the port for twenty years. He never seems fast until you look in your mirror and he is already there. He leads the Port River Kings and keeps them out of trouble.",
  x:"Tight streets. His car is built for the long straights by the water."},
-{a:"NOVEMBER",n:"Ilsa Varga",d:"Mile End",c:"No crew",e:"Checkpoint",f:"eva",w:"agg",col:"#2b2b2b",pic:"",
+{a:"VARGA",n:"Ilsa Varga",d:"Mile End",c:"No crew",e:"Checkpoint",f:"eva",w:"agg",col:"#2b2b2b",pic:"",
  main:["Mile End","Prospect"],
  turf:[
    "Mile End","Prospect","Allenby Gardens","Angle Park","Ashford","Black Forest","Blair Athol",
@@ -60,7 +60,7 @@ window.RACERS = [
  t:"I used to write the chase plans. Now I read them backwards.",
  b:"Ilsa was a police pursuit driver for nine years. She quit on a Tuesday and was on the list by Friday. She knows every roadblock spot in the city, because she picked most of them.",
  x:"She still keeps rules she says she doesn't believe in. She will never run a light at a school crossing."},
-{a:"COLDSTART",n:"Theo Lindqvist",d:"Henley Beach",c:"No crew",e:"Sprint",f:"hnd",w:"spd",col:"#6fb7c9",pic:"",
+{a:"LINDQVIST",n:"Theo Lindqvist",d:"Henley Beach",c:"No crew",e:"Sprint",f:"hnd",w:"spd",col:"#6fb7c9",pic:"",
  main:["Henley Beach","Adelaide Airport","Brooklyn Park"],
  turf:[
    "Henley Beach","Adelaide Airport","Brooklyn Park","Albert Park","Beverley","Camden Park","Cowandilla",
@@ -70,7 +70,7 @@ window.RACERS = [
  t:"Dry roads are for people who need luck.",
  b:"Theo only races between 3 and 5 in the morning, and he likes it best when it rains. He moved from Sweden for a job he never started. His tyres are always a week away from bald.",
  x:"Give him a hot, dry afternoon and he is just another driver."},
-{a:"MERCY",n:"Joaquin Reyes",d:"Glenside",c:"Low Choir",e:"Circuit",f:"hnd",w:"agg",col:"#b8352b",pic:"",
+{a:"REYES",n:"Joaquin Reyes",d:"Glenside",c:"Low Choir",e:"Circuit",f:"hnd",w:"agg",col:"#b8352b",pic:"",
  main:["Glenside","Trinity Gardens"],
  turf:[
    "Glenside","Trinity Gardens","Beulah Park","Erindale","Felixstow","Firle","Frewville","Fullarton",
@@ -80,7 +80,7 @@ window.RACERS = [
  t:"If I have to hit you to win, I didn't win.",
  b:"Joaquin has never rammed anyone, never cut a corner and never been disqualified. Other racers trust him more than they trust each other. Some say that is why he has never reached the top five.",
  x:"He will brake to avoid a crash that you would happily cause."},
-{a:"PARALLAX",n:"Yuna Park",d:"Mawson Lakes",c:"No crew",e:"Circuit",f:"hnd",w:"ner",col:"#f2c14e",pic:"",
+{a:"PARK",n:"Yuna Park",d:"Mawson Lakes",c:"No crew",e:"Circuit",f:"hnd",w:"ner",col:"#f2c14e",pic:"",
  main:["Mawson Lakes","Magill","Walkerville"],
  turf:[
    "Mawson Lakes","Magill","Walkerville","Auldana","Broadview","Cavan","Globe Derby Park","Green Fields",
@@ -90,7 +90,7 @@ window.RACERS = [
  t:"The best line is drawn before the engine starts.",
  b:"An architect who plans every race on paper first. She walks each track the night before and marks her braking points in chalk. When something changes on the night, she has to think again.",
  x:"Surprises. A new roadblock or a detour throws her whole plan out."},
-{a:"BRASS",n:"Otis Crane",d:"Morphett Vale",c:"No crew",e:"Drag",f:"ner",w:"eva",col:"#b08d57",pic:"",
+{a:"CRANE",n:"Otis Crane",d:"Morphett Vale",c:"No crew",e:"Drag",f:"ner",w:"eva",col:"#b08d57",pic:"",
  main:["Morphett Vale","Darlington"],
  turf:[
    "Morphett Vale","Darlington","Aberfoyle Park","Bedford Park","Blewitt Springs","Clovelly Park",
@@ -101,7 +101,7 @@ window.RACERS = [
  t:"Young drivers have fast cars. Old drivers have fast hands.",
  b:"At 61, Otis is the oldest name on the list. He raced these streets before half the list was born. He still wears the same leather gloves from his first race in 1989.",
  x:"His eyes are not what they were. Night races in fog hurt him."},
-{a:"SIXFOOT",n:"Matilda Namikaze",d:"Seaford",c:"No crew",e:"Sprint",f:"ner",w:"hnd",col:"#4a4a3f",pic:"",
+{a:"NAMIKAZE",n:"Matilda Namikaze",d:"Seaford",c:"No crew",e:"Sprint",f:"ner",w:"hnd",col:"#4a4a3f",pic:"",
  main:["Seaford","Noarlunga Centre"],
  turf:[
    "Seaford","Noarlunga Centre","Christie Downs","Christies Beach","Hackham","Hackham West","Huntfield Heights",
@@ -110,7 +110,7 @@ window.RACERS = [
  t:"I already died once. Everything after that is extra time.",
  b:"Matilda was pulled from a crash with no pulse and woke up two days later. She was back in a race car six months after that. She takes risks nobody else on the list will even think about.",
  x:"She overcooks corners. Make her brake late and she often runs wide."},
-{a:"LOOPHOLE",n:"Hana Moonveil",d:"Lightsview",c:"The Ledger",e:"Checkpoint",f:"eva",w:"spd",col:"#5b3fa8",pic:"",
+{a:"MOONVEIL",n:"Hana Moonveil",d:"Lightsview",c:"The Ledger",e:"Checkpoint",f:"eva",w:"spd",col:"#5b3fa8",pic:"people/11.jpg",
  main:["Lightsview","Dernancourt"],
  turf:[
    "Lightsview","Dernancourt","Banksia Park","Campbelltown","Clearview","Enfield","Fairview Park",
@@ -120,7 +120,7 @@ window.RACERS = [
  t:"Every law has a back door. I just read the fine print.",
  b:"Hana is a lawyer who has never spent a night in a cell. She knows exactly what police can and cannot do. Half the list keeps her number for when things go wrong.",
  x:"Her car is tuned for escape, not top speed. Long straights cost her."},
-{a:"STATIC",n:"Jayde Kamikaze",d:"Salisbury",c:"Wingfield Union",e:"Checkpoint",f:"eva",w:"hnd",col:"#d9e021",pic:"",
+{a:"KAMIKAZE",n:"Jayde Kamikaze",d:"Salisbury",c:"Wingfield Union",e:"Checkpoint",f:"eva",w:"hnd",col:"#d9e021",pic:"people/12.jpg",
  main:["Salisbury"],
  turf:[
    "Salisbury","Bolivar","Brahma Lodge","Burton","Direk","Golden Grove","Greenwith","Modbury Heights",
@@ -130,7 +130,7 @@ window.RACERS = [
  t:"Police talk too much. I just listen.",
  b:"Jayde built her own scanner that hears every police channel in the city. She knows where the patrols are before they do. She is quiet in person and says almost nothing on race nights.",
  x:"Kill her signal and she is lost. She leans on that radio too much."},
-{a:"HYMN",n:"Rhylee Bhatia King",d:"Glenelg",c:"Low Choir",e:"Circuit",f:"hnd",w:"agg",col:"#7a1f3d",pic:"",
+{a:"KING",n:"Rhylee Bhatia King",d:"Glenelg",c:"Low Choir",e:"Circuit",f:"hnd",w:"agg",col:"#7a1f3d",pic:"people/13.jpg",
  main:["Glenelg","Blackwood","Brighton"],
  turf:[
    "Glenelg","Blackwood","Brighton","Bellevue Heights","Chandlers Hill","Cherry Gardens","Coromandel East",
@@ -138,9 +138,9 @@ window.RACERS = [
    "Glenelg North","Glenelg South","Glengowrie","Hawthorndene","Hove","Kingston Park","Marino",
    "Morphettville","North Brighton","Pasadena","Seacliff","Somerton Park","South Brighton","Warradale"],
  t:"Every engine has a note. Mine just happens to be in tune.",
- b:"Rhylee plays the organ at St. Brannock's on Sunday mornings. She started the Low Choir crew, and they race to music. She can hear a car about to fail from three cars back.",
- x:"She is too calm. She rarely pushes until the last lap, and sometimes that is too late."},
-{a:"TINDER",n:"Callie Rourke",d:"Smithfield",c:"No crew",e:"Drag",f:"agg",w:"hnd",col:"#ff5a1f",pic:"people/14.jpg",
+ b:"Rhylee plays the organ at St. Brannock's on Sunday mornings. He started the Low Choir crew, and they race to music. He can hear a car about to fail from three cars back.",
+ x:"He is too calm. He rarely pushes until the last lap, and sometimes that is too late."},
+{a:"ROURKE",n:"Callie Rourke",d:"Smithfield",c:"No crew",e:"Drag",f:"agg",w:"hnd",col:"#ff5a1f",pic:"people/14.jpg",
  main:["Smithfield","Elizabeth"],
  turf:[
    "Smithfield","Elizabeth","Andrews Farm","Angle Vale","Blakeview","Craigmore","Davoren Park",
@@ -151,7 +151,7 @@ window.RACERS = [
  t:"If they can't see me through the smoke, they can't see me win.",
  b:"Callie is famous for burnouts that fill whole streets with smoke. Crowds come to her races just for the start. She has been banned from three car parks in Elizabeth.",
  x:"She burns through tyres. Long races leave her with nothing left."},
-{a:"MERIDIAN",n:"Aiko Starling",d:"Gawler",c:"No crew",e:"Sprint",f:"hnd",w:"acc",col:"#2f6e3b",pic:"",
+{a:"STARLING",n:"Aiko Starling",d:"Gawler",c:"No crew",e:"Sprint",f:"hnd",w:"acc",col:"#2f6e3b",pic:"people/15.jpg",
  main:["Gawler"],
  turf:[
    "Gawler","Bibaringa","Buchfelde","Evanston","Evanston Gardens","Evanston Park","Evanston South",
