@@ -29,9 +29,9 @@ window.CARS = {
   11: { name: "Mazda MX-5", photo: "cars/11.jpg", model: "", frames: null, paint: "#ff6fb5", power: "",
         sketchfab: "https://sketchfab.com/3d-models/mazda-mx-5-santi-pink-lady-621b0e8fc3f848d884f8e5db95c7cdb7",
         credit: "Mazda MX-5 SANTI Pink Lady by SÄNTI CUSTOMS" }, // MOONVEIL
-  12: { name: "Honda Civic Type R (2024)", photo: "cars/12.jpg", model: "", frames: null, paint: "", power: "",
-        sketchfab: "https://sketchfab.com/3d-models/custom-honda-civic-type-r-2024-c36abddc783445fbb00f72356c576fca",
-        credit: "Custom Honda Civic Type-R (2024) by Jumping Jax" }, // KAMIKAZE
+  12: { name: "2023 Honda Civic Type R", photo: "cars/12.jpg", model: "", frames: null, paint: "", power: "",
+        sketchfab: "https://sketchfab.com/3d-models/2023-honda-civic-type-r-0669147fb3ba4cca95ea942add743b2b",
+        credit: "2023 Honda Civic Type R by OUTPISTON" }, // KAMIKAZE
   13: { name: "Subaru Impreza WRX STi 22B", photo: "cars/13.jpg", model: "", frames: null, paint: "", power: "",
         sketchfab: "https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-22b-adbbfabf633f472185377c14d530dd0d",
         credit: "Subaru Impreza WRX STi 22B by MGR '99" }, // KING
