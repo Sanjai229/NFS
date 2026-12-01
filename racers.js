@@ -140,7 +140,7 @@ window.RACERS = [
  t:"Every engine has a note. Mine just happens to be in tune.",
  b:"Rhylee plays the organ at St. Brannock's on Sunday mornings. She started the Low Choir crew, and they race to music. She can hear a car about to fail from three cars back.",
  x:"She is too calm. She rarely pushes until the last lap, and sometimes that is too late."},
-{a:"TINDER",n:"Callie Rourke",d:"Smithfield",c:"No crew",e:"Drag",f:"agg",w:"hnd",col:"#ff5a1f",pic:"",
+{a:"TINDER",n:"Callie Rourke",d:"Smithfield",c:"No crew",e:"Drag",f:"agg",w:"hnd",col:"#ff5a1f",pic:"people/14.jpg",
  main:["Smithfield","Elizabeth"],
  turf:[
    "Smithfield","Elizabeth","Andrews Farm","Angle Vale","Blakeview","Craigmore","Davoren Park",

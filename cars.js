@@ -14,7 +14,7 @@
 //
 // What shows in the 360 viewer:  model  >  sketchfab  >  frames  >  photo only  >  placeholder car
 window.CARS = {
-   1: { name: "Nissan GT-R GT3", photo: "", model: "", frames: null, paint: "", power: "",
+   1: { name: "Nissan GT-R GT3", photo: "cars/01.jpg", model: "", frames: null, paint: "", power: "",
         sketchfab: "https://sketchfab.com/3d-models/nissan-gtr-gt3-12eb5aa466d64490943c6c5d5e60c660",
         credit: "Nissan GTR GT3 by blackdesignen" }, // PAIN
    2: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // KINGFISHER
@@ -27,8 +27,16 @@ window.CARS = {
    9: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // BRASS
   10: { name: "BMW M5 Competition", photo: "", model: "", frames: null, paint: "", power: "" }, // SIXFOOT
   11: { name: "Mercedes-AMG GT", photo: "", model: "", frames: null, paint: "", power: "" }, // LOOPHOLE
-  12: { name: "Honda Civic Type R", photo: "", model: "", frames: null, paint: "", power: "" }, // STATIC
-  13: { name: "Subaru WRX", photo: "", model: "", frames: null, paint: "", power: "" }, // HYMN
-  14: { name: "Ford Falcon", photo: "", model: "", frames: null, paint: "", power: "" }, // TINDER
-  15: { name: "Holden Commodore", photo: "", model: "", frames: null, paint: "", power: "" }  // MERIDIAN
+  12: { name: "Honda Civic Type R (2024)", photo: "cars/12.jpg", model: "", frames: null, paint: "", power: "",
+        sketchfab: "https://sketchfab.com/3d-models/custom-honda-civic-type-r-2024-c36abddc783445fbb00f72356c576fca",
+        credit: "Custom Honda Civic Type-R (2024) by Jumping Jax" }, // STATIC
+  13: { name: "Subaru Impreza WRX STi 22B", photo: "cars/13.jpg", model: "", frames: null, paint: "", power: "",
+        sketchfab: "https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-22b-adbbfabf633f472185377c14d530dd0d",
+        credit: "Subaru Impreza WRX STi 22B by MGR '99" }, // HYMN
+  14: { name: "2016 Ford Falcon FG X", photo: "cars/14.jpg", model: "", frames: null, paint: "", power: "",
+        sketchfab: "https://sketchfab.com/3d-models/2016-ford-falcon-fg-x-b9a1228fe8154a30be73a31cf1dff706",
+        credit: "2016 Ford Falcon FG X by OUTPISTON" }, // TINDER
+  15: { name: "2016 Holden Commodore VF", photo: "cars/15.jpg", model: "", frames: null, paint: "", power: "",
+        sketchfab: "https://sketchfab.com/3d-models/2016-holden-commodore-vf-c5c8e88fb0e244c387d07bf16b4d3477",
+        credit: "2016 Holden Commodore VF by OUTPISTON" }  // MERIDIAN
 };
