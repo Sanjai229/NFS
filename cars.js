@@ -17,16 +17,16 @@ window.CARS = {
    1: { name: "Nissan GT-R GT3", photo: "cars/01.jpg", model: "", frames: null, paint: "", power: "",
         sketchfab: "https://sketchfab.com/3d-models/nissan-gtr-gt3-12eb5aa466d64490943c6c5d5e60c660",
         credit: "Nissan GTR GT3 by blackdesignen" }, // PAIN
-   2: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // SILVERSTONE
-   3: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // STEELE
+   2: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // OYELARAN
+   3: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // SANADA
    4: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // BELL
    5: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // VARGA
    6: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // LINDQVIST
    7: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // REYES
    8: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // PARK
    9: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // CRANE
-  10: { name: "Chevrolet Camaro", photo: "", model: "", frames: null, paint: "", power: "" }, // NAMIKAZE
-  11: { name: "Mazda MX-5", photo: "cars/11.jpg", model: "", frames: null, paint: "", power: "",
+  10: { name: "BMW M5 Competition", photo: "", model: "", frames: null, paint: "", power: "" }, // NAMIKAZE
+  11: { name: "Mazda MX-5", photo: "", model: "", frames: null, paint: "#ff6fb5", power: "",
         sketchfab: "https://sketchfab.com/3d-models/mazda-mx-5-santi-pink-lady-621b0e8fc3f848d884f8e5db95c7cdb7",
         credit: "Mazda MX-5 SANTI Pink Lady by SÄNTI CUSTOMS" }, // MOONVEIL
   12: { name: "Honda Civic Type R (2024)", photo: "cars/12.jpg", model: "", frames: null, paint: "", power: "",
