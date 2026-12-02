@@ -23,8 +23,12 @@ window.CARS = {
    5: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // VARGA
    6: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // LINDQVIST
    7: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // REYES
-   8: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // PARK
-   9: { name: "", photo: "", model: "", frames: null, paint: "", power: "" }, // CRANE
+   8: { name: "BMW M6 GT3", photo: "cars/08.jpg", model: "", frames: null, paint: "", power: "",
+        sketchfab: "https://sketchfab.com/3d-models/bmw-m6-gt3-2018-1cee0ef3cad2441b9972b8ba84fe0865",
+        credit: "BMW M6 GT3 2018 by Alex.Ka." }, // CAIN
+   9: { name: "Mercedes-AMG GT", photo: "cars/09.jpg", model: "", frames: null, paint: "", power: "",
+        sketchfab: "https://sketchfab.com/3d-models/mercedes-benz-amg-gt-r-pro-2020-9fdb06fc4eab473ba03a77ebff527732",
+        credit: "Mercedes-Benz AMG GT-R PRO 2020 by SQUIR3D" }, // WILLIAMS
   10: { name: "BMW M5 Competition", photo: "", model: "", frames: null, paint: "", power: "" }, // NAMIKAZE
   11: { name: "Mazda MX-5", photo: "cars/11.jpg", model: "", frames: null, paint: "#ff6fb5", power: "",
         sketchfab: "https://sketchfab.com/3d-models/mazda-mx-5-santi-pink-lady-621b0e8fc3f848d884f8e5db95c7cdb7",
