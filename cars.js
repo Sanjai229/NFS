@@ -29,7 +29,9 @@ window.CARS = {
    9: { name: "Mercedes-AMG GT", photo: "cars/09.jpg", model: "", frames: null, paint: "", power: "",
         sketchfab: "https://sketchfab.com/3d-models/mercedes-benz-amg-gt-r-pro-2020-9fdb06fc4eab473ba03a77ebff527732",
         credit: "Mercedes-Benz AMG GT-R PRO 2020 by SQUIR3D" }, // WILLIAMS
-  10: { name: "BMW M5 Competition", photo: "", model: "", frames: null, paint: "", power: "" }, // NAMIKAZE
+  10: { name: "Chevy Camaro", photo: "cars/10.jpg", model: "", frames: null, paint: "", power: "",
+        sketchfab: "https://sketchfab.com/3d-models/2019-chevrolet-camaro-88092013ed914de09b58dde1b39cbc16",
+        credit: "2019 Chevrolet Camaro by IsaacOldton" }, // NAMIKAZE
   11: { name: "Mazda MX-5", photo: "cars/11.jpg", model: "", frames: null, paint: "#ff6fb5", power: "",
         sketchfab: "https://sketchfab.com/3d-models/mazda-mx-5-santi-pink-lady-621b0e8fc3f848d884f8e5db95c7cdb7",
         credit: "Mazda MX-5 SANTI Pink Lady by SÄNTI CUSTOMS" }, // MOONVEIL
