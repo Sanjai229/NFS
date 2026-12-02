@@ -372,8 +372,8 @@ body.intro .top,body.intro .float{opacity:0;pointer-events:none}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="suburbs.js"></script>
-<script src="racers.js"></script>
-<script src="cars.js"></script>
+<script>/* always load the newest racer and car data, so updates show without a hard refresh */
+{const v=Date.now();document.write('<script src="racers.js?v='+v+'"><\/script><script src="cars.js?v='+v+'"><\/script>')}</script>
 <script>
 {
 const $=s=>document.querySelector(s);
